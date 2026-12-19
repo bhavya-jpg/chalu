@@ -1,0 +1,10 @@
+{
+  "name": "@chalu/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-polly": "^3.930.0",
+    "@aws-sdk/client-transcribe-streaming": "^3.930.0",
+    "zod": "^4.1"
+  }
+}

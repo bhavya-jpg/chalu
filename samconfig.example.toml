@@ -1,0 +1,9 @@
+version = 0.1
+[default.global.parameters]
+region = "ap-south-1"
+[default.deploy.parameters]
+stack_name = "chalu-demo"
+confirm_changeset = true
+resolve_s3 = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "VoiceEnabled=false"

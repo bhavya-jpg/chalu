@@ -1,0 +1,103 @@
+1
+00:00:00,148 --> 00:00:06,439
+When construction pauses in Delhi’s winter, what should a worker take to the welfare board?
+
+2
+00:00:06,439 --> 00:00:12,722
+The winter order covers 42 calendar days. It cannot tell us how many days someone missed.
+
+3
+00:00:12,722 --> 00:00:18,726
+Our fictional worker got his card in 2023. He needs to check the last renewal.
+
+4
+00:00:18,726 --> 00:00:26,217
+Chalu asks for no ID, bank details or documents. This local demo uses buttons. Cloud speech is off.
+
+5
+00:00:26,217 --> 00:00:31,693
+First, did he work in construction within Delhi? Yes.
+
+6
+00:00:31,693 --> 00:00:37,166
+He is between 18 and 59. Chalu only asks for an age range.
+
+7
+00:00:37,166 --> 00:00:42,641
+He works with a contractor. This determines whom he can ask for proof.
+
+8
+00:00:42,641 --> 00:00:48,106
+He reports at least 90 days of construction work in the past twelve months.
+
+9
+00:00:48,106 --> 00:00:53,574
+Has he ever had a Delhi construction worker card? Yes.
+
+10
+00:00:53,574 --> 00:00:59,039
+An issue year alone cannot establish renewal. He confirms his last action was over a year ago.
+
+11
+00:00:59,039 --> 00:01:04,506
+He has proof of age.
+
+12
+00:01:04,506 --> 00:01:09,971
+He also has proof of a Delhi address.
+
+13
+00:01:09,971 --> 00:01:16,220
+He is unsure about work proof. That uncertainty stays on his checklist.
+
+14
+00:01:16,220 --> 00:01:23,227
+His Haq Card suggests checking the annual renewal date. Chalu cannot see Board records.
+
+15
+00:01:23,227 --> 00:01:29,706
+The two ready items are separate from the work proof he still needs to check.
+
+16
+00:01:29,706 --> 00:01:37,526
+He remembers that he does not have the contractor’s certificate. Change just that answer.
+
+17
+00:01:37,526 --> 00:01:44,531
+Now the next step is to ask the contractor for proof and check alternatives with the Board.
+
+18
+00:01:44,531 --> 00:01:51,016
+The renewal reminder stays the same. Work proof is now marked as missing.
+
+19
+00:01:51,016 --> 00:01:56,817
+Undo restores his earlier checklist and the next step.
+
+20
+00:01:56,817 --> 00:02:03,821
+Open the explanation to see the Board’s own procedures, renewal guidance and district contacts.
+
+21
+00:02:03,821 --> 00:02:10,485
+This is preparation guidance. It confirms no benefit, payment or application.
+
+22
+00:02:10,485 --> 00:02:16,520
+A volunteer starts a new check. The previous answers and undo history are cleared.
+
+23
+00:02:16,520 --> 00:02:23,552
+These are the two real HTTP responses from this local run. Each request has a different ID.
+
+24
+00:02:23,552 --> 00:02:30,559
+AWS SAM ran the Lambda handler in Docker. The same TypeScript rules work offline after load.
+
+25
+00:02:30,559 --> 00:02:37,595
+Polly and Transcribe are integrated in code. Live speech and physical phone testing remain unverified.
+
+26
+00:02:37,595 --> 00:02:43,600
+Chalu gives the worker a checklist, a reason and someone to ask.

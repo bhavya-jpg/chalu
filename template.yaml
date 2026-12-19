@@ -1,0 +1,149 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Chalu Hindi preparation guide
+Parameters:
+  FrontendOrigin:
+    Type: String
+    Default: http://localhost:5173
+    AllowedPattern: 'https://[a-zA-Z0-9.-]+|http://localhost:5173'
+  VoiceEnabled:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true','false']
+  VoiceProvider:
+    Type: String
+    Default: sarvam
+    AllowedValues: [aws, sarvam]
+  SarvamSpeaker:
+    Type: String
+    Default: simran_hi_conversation
+    AllowedValues: [simran_hi_conversation, aparna_hi_customer, aditya_hi_conversational]
+  SarvamApiKey:
+    Type: String
+    NoEcho: true
+    Default: ''
+  DemoCode:
+    Type: String
+    NoEcho: true
+    Default: ''
+    AllowedPattern: '^$|[A-Za-z0-9_-]{16,80}'
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Handler: index.handler
+    Architectures: [arm64]
+    Timeout: 20
+    MemorySize: 512
+    Environment:
+      Variables:
+        VOICE_PROVIDER: !Ref VoiceProvider
+        VOICE_ENABLED: !Ref VoiceEnabled
+Resources:
+  ChaluApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref FrontendOrigin
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type, X-Demo-Code, X-Voice-Provider]
+        ExposeHeaders: [X-Request-Id]
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+      RouteSettings:
+        'POST /api/recognize':
+          ThrottlingBurstLimit: 2
+          ThrottlingRateLimit: 1
+        'POST /api/speak':
+          ThrottlingBurstLimit: 2
+          ThrottlingRateLimit: 1
+  EvaluateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/evaluate/
+      ReservedConcurrentExecutions: 5
+      Timeout: 5
+      MemorySize: 256
+      Environment:
+        Variables:
+          SARVAM_CONFIGURED: !If [HasSarvamKey, 'true', 'false']
+          DEMO_CONFIGURED: !If [HasCode, 'true', 'false']
+      Events:
+        Evaluate:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ChaluApi
+            Path: /api/evaluate
+            Method: POST
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ChaluApi
+            Path: /api/health
+            Method: GET
+  EvaluateLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${EvaluateFunction}'
+      RetentionInDays: 3
+  RecognizeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/recognize/
+      ReservedConcurrentExecutions: 2
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: transcribe:StartStreamTranscription
+              Resource: '*'
+      Environment:
+        Variables:
+          SARVAM_API_KEY: !If [UseSarvam, !Ref SarvamApiKey, !Ref AWS::NoValue]
+          DEMO_CODE: !Ref DemoCode
+      Events:
+        Recognize:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ChaluApi
+            Path: /api/recognize
+            Method: POST
+  RecognizeLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${RecognizeFunction}'
+      RetentionInDays: 3
+  SpeakFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/dist/speak/
+      ReservedConcurrentExecutions: 2
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: polly:SynthesizeSpeech
+              Resource: '*'
+      Environment:
+        Variables:
+          SARVAM_API_KEY: !If [UseSarvam, !Ref SarvamApiKey, !Ref AWS::NoValue]
+          DEMO_CODE: !Ref DemoCode
+          SARVAM_SPEAKER: !Ref SarvamSpeaker
+      Events:
+        Speak:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ChaluApi
+            Path: /api/speak
+            Method: POST
+  SpeakLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${SpeakFunction}'
+      RetentionInDays: 3
+Conditions:
+  UseSarvam: !Equals [!Ref VoiceProvider, sarvam]
+  HasSarvamKey: !Not [!Equals [!Ref SarvamApiKey, '']]
+  HasCode: !Not [!Equals [!Ref DemoCode, '']]
+Outputs:
+  ApiBase:
+    Value: !Sub 'https://${ChaluApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/api'

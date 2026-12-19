@@ -1,0 +1,30 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /api/evaluate",
+  "rawPath": "/api/evaluate",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json",
+    "host": "localhost"
+  },
+  "requestContext": {
+    "accountId": "000000000000",
+    "apiId": "local",
+    "domainName": "localhost",
+    "domainPrefix": "localhost",
+    "http": {
+      "method": "POST",
+      "path": "/api/evaluate",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "chalu-test"
+    },
+    "requestId": "example",
+    "routeKey": "POST /api/evaluate",
+    "stage": "$default",
+    "time": "19/Dec/2026:12:00:00 +0000",
+    "timeEpoch": 1797681600000
+  },
+  "body": "{\"answers\":{\"delhi\":\"yes\",\"ageBand\":\"18to59\",\"workRoute\":\"employer\",\"days90\":\"yes\",\"cardEver\":\"yes\",\"lastAction\":\"yearOrMore\",\"docs\":{\"age\":\"yes\",\"address\":\"yes\",\"work\":\"unsure\"}}}",
+  "isBase64Encoded": false
+}
