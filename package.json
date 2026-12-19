@@ -1,0 +1,37 @@
+{
+ "name": "chalu",
+ "private": true,
+ "type": "module",
+ "workspaces": [
+  "api",
+  "web"
+ ],
+ "engines": {
+  "node": "^22.12.0 || >=24"
+ },
+ "scripts": {
+  "dev": "concurrently -k -n api,web \"tsx api/src/local.ts\" \"npm run dev -w web\"",
+  "typecheck": "tsc --noEmit",
+  "test": "vitest run --exclude 'tests/e2e/**'",
+  "build": "npm run build -w web && node scripts/build-api.mjs",
+  "test:e2e": "playwright test",
+  "smoke:api": "node scripts/smoke-api.mjs",
+  "smoke:voice": "node scripts/smoke-voice.mjs"
+ },
+ "devDependencies": {
+  "@playwright/test": "^1.56.1",
+  "@testing-library/dom": "^10",
+  "@testing-library/react": "^16.3.0",
+  "@types/node": "^22",
+  "@types/react": "^19",
+  "@types/react-dom": "^19",
+  "concurrently": "^9",
+  "esbuild": "0.28.2",
+  "jsdom": "^26",
+  "prettier": "^3",
+  "tsx": "^4",
+  "typescript": "^5.9",
+  "vite": "^7.2",
+  "vitest": "4.1.12"
+ }
+}

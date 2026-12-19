@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" fill="none">
+<defs>
+<linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#e69b57"/><stop offset=".56" stop-color="#f6d89e"/><stop offset="1" stop-color="#fff2ca"/></linearGradient>
+<linearGradient id="hat" x2=".9" y2=".5"><stop stop-color="#ffe37c"/><stop offset=".6" stop-color="#ffb929"/><stop offset="1" stop-color="#e37b22"/></linearGradient>
+<pattern id="grid" width="59" height="56" patternUnits="userSpaceOnUse"><path fill="#734735" d="M0 0H59V7H0zM12 7h10v49H12z"/><path stroke="#805338" stroke-width="2" d="M15 7l56 49M15 56L71 7"/></pattern>
+<pattern id="truss" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 20 12 0l12 20" stroke="#774431" stroke-width="2"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v700H0z"/>
+<circle cx="225" cy="278" r="157" fill="#ffefc2"/>
+<path fill="#e6a66b" opacity=".48" d="M0 420h68v-37h27v53h19v-26h69v35h28v-64h16v-12h43v84h58v-31h72v32h170V330h90v70h60v300H0z"/>
+<g fill="#c37849" opacity=".65"><path d="M138 510v-68h8v-14h12v-30h5v30h12v14h8v68m26 0v-49h15v-38h11v-24h3v24h11v38h12v49m-94 0v-39h70v39"/><path d="M0 489h254v-20h120v210H0z"/></g>
+<g stroke="#774431" opacity=".82"><path d="M65 426V176l14-50 12 50v250M66 176l25 25-25 24 25 23-25 26 25 22-25 22 25 23-25 26 25 24-25 24" stroke-width="4"/><path d="M-20 176h322v23H-20z" fill="url(#truss)" stroke-width="4"/><path d="M-8 176l87-50 92 50m-92-50 200 50m-40 23v84h6v-84m-3 85v12q12 7 6-2" stroke-width="2"/><path fill="#774431" d="M-20 196h62v30h-62zM85 199h28v23H85zM226 196h30v7h-30z"/></g>
+<g opacity=".82"><path d="M0 365h129v336H0z" fill="url(#grid)"/><path d="M0 365h132m-8-38v43m-6-39v39m-45-45v45m-6-36v36m-49-52v51m-6-48v47" stroke="#714833" stroke-width="3"/><path d="M0 531h126v-29h79v162H0z" fill="#945231"/></g>
+<g stroke="#663821" stroke-width="3" stroke-linecap="round"><path d="M142 78q12-2 18 9 3-10 16-14M186 97q6-2 12 5 3-6 10-7M255 58q10 0 15 7 5-9 14-9M218 120q8 0 11 4 2-4 9-5"/></g>
+<path d="M679 325h41v375h-90V381z" fill="url(#grid)"/>
+<!-- coat and raised collar -->
+<path fill="#142e29" d="M81 700q8-81 97-126l170-88 90-91 142 35 107 102 43 84v84"/>
+<path fill="#2e5444" d="m346 523-141 59q-45 37-60 118h407L434 584z"/>
+<path fill="#eb8b38" d="M131 700q13-91 66-131l109-52q-78 82-86 183zm508 0-93-158 56-62 58 53 41 167z"/>
+<path fill="#f4d799" d="M165 700q16-98 76-152l25-12q-63 75-74 164zm503 0-86-185 16-12 92 197z"/>
+<!-- skin -->
+<path fill="#aa5130" d="M337 210q-5 37 5 64l-8 23-42 61q-3 11 27 17l-5 19 10 11-7 12 10 13 6 32q7 23 58 9l35 62 136-97-4-92 48-111z"/>
+<path d="M340 223l19 81-18 39 23 27 41-55 44-10-44-63z" fill="#d47a45"/>
+<path d="M340 297l-48 61 23 3 22-6 8-21z" fill="#ef9c58"/>
+<path fill="#522c22" d="M315 369q15-18 29-5l-20 7zm5-78 26-14q23-5 51 12l-32-2-21 6z"/>
+<path fill="#172923" d="M341 304q16-12 42-2l-10 3q-12 15-21 1z"/>
+<path d="m351 320 27-5m-5 3 12 5m-28 19 36-24m-33 40 18-13" stroke="#873d2b" stroke-width="2.5"/>
+<!-- dark hair and beard -->
+<path fill="#192b25" d="M332 247q64 5 111 38l6 43 16 12 15-25 18 80 51 34 9-41 15 5 2-20 12-6 1-18q29-37 32-83l-10-74-199-14z"/>
+<path fill="#d77b46" d="M464 327q15-45 49-25 22 11-1 53-23 40-41 13z"/>
+<path d="M477 330q21-38 32-7l-15 12q6 15-11 21" stroke="#833b29" stroke-width="6"/>
+<path d="M317 391q-6-6 5-16 14-4 34 6l18 18q42-7 74-70l15-7 12 51-17 60-33 37-80 20q-20-6-22-29l-6-37 19-13 15-12z" fill="#182923"/>
+<path fill="#f29a63" d="m315 399 29 1-20 6-7 1z"/>
+<path fill="#76392a" d="M356 439q59-10 91-70l-23 55-65 30z" opacity=".55"/>
+<!-- helmet -->
+<path fill="url(#hat)" stroke="#a85625" stroke-width="3" d="M307 218Q322 74 484 75q133 9 155 151l-8 39-336-16z"/>
+<path fill="#fbce55" d="M330 194q24-96 126-106-75 25-83 108zm92-110q76-41 133 26l23 65-45-5q-17-77-111-86"/>
+<path fill="#bc5c22" d="M455 74q81 1 101 86l30 7q-22-99-131-93m-119 95 22-45-5 32z"/>
+<path fill="#f49a24" stroke="#ac5523" stroke-width="3" d="M320 203q123-21 310 6l12 39-1 36q-117-27-202-28l-158 7-49-9q-16-8 12-14z"/>
+<path fill="#ffcf55" d="M236 245q113-33 286-10l66 17 47 5 6 27q-96-27-213-29l-149 7z"/>
+<path d="M243 254q145-3 196 1 81 3 201 30l-19 13q-81-18-156-23l-103-9z" fill="#653822"/>
+<path d="m469 200 6 46m69-42 5 45m17-40 6 45m20-42 5 47" stroke="#c96720" stroke-width="9"/>
+<path d="m289 233 59-23 107-4" stroke="#ffe891" stroke-width="5"/>
+<!-- winter scarf -->
+<path fill="#203e33" d="m330 496 139-53 76-54 35 14 60 89-58 68-225 91-65-72-8-56z"/>
+<path fill="#416653" d="m289 515 173-61 96-61 27 24-94 65-191 57zm19 42 207-48 76-52 33 42-47 29-136 31-98 47zm56 80 213-100-84 66-60 97h-68z"/>
+<path d="M311 542q158-28 222-75m-201 103 173-47m-153 95 201-77m4-130 64 93" stroke="#cead6b" stroke-width="5"/>
+<path d="m343 525 23 73m33-97 28 72m35-98 36 71m9-91 35 74" stroke="#132f2a" stroke-width="10" opacity=".6"/>
+<path fill="#1c392f" d="M510 700q14-122 95-146 87-6 115 87v59"/>
+<path d="M529 700q12-118 84-132l49 10q-91 7-107 122" fill="#42614c"/>
+<path d="M590 700q32-97 103-111l27 49q-64-15-100 62" fill="#112823"/>
+<path d="M81 700q24-93 105-130l87-41" stroke="#ffdd85" stroke-width="8"/>
+<path filter="url(#grain)" opacity=".18" style="mix-blend-mode:multiply" fill="#000" d="M0 0h720v700H0z"/>
+</svg>

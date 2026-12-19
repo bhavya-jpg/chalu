@@ -1,0 +1,28 @@
+import type {Card,Field,Answers} from "@shared/types"
+import {labels,display,answer} from "@shared/copy"
+import {diffCards} from "@shared/evaluate"
+import {sources} from "@shared/sources"
+import {ProofRow} from "../components/ProofRow"
+import {SourceDrawer} from "../components/SourceDrawer"
+import {ArrowUpRight,Undo2,Pencil,ArrowRight} from "lucide-react"
+import type {ReactNode} from "react"
+export type Snapshot={a:Answers;card:Card;local:boolean}
+export type Undo=Snapshot&{field:Field}
+export function Result({current,previous,undo,edit,listen}:{current:Snapshot;previous?:Undo;undo:()=>void;edit:(field?:Field)=>void;listen:ReactNode}){
+ const {card,local,a}=current
+ const diff=previous&&diffCards(previous.card,card)
+ const key=previous?.field
+ return <section className="result">
+ <div className="between"><h1>आपकी हक़ पर्ची</h1>{listen}</div>
+ <p>जानकारी के लिए • सरकारी प्रमाण नहीं{local?" · इस फ़ोन पर जाँच":""}</p>
+ <div className="sheet">
+ <div className="reminder"><h2>{card.headlineHi}</h2>{card.reasons.map(r=><p key={r.code}>{r.textHi}</p>)}</div>
+ <div className={"action"+(diff?.actionChanged?" flash":"")}><b><ArrowRight/>अगला कदम</b><h3>{card.nextActionHi}</h3></div>
+ <div aria-live="polite">{previous&&key&&<div className="change"><span>{labels[key]} · {display(key,answer(previous.a,key)!)} → {display(key,answer(a,key)!)}{diff?.actionChanged?"। अगला कदम बदला।":""}</span><button onClick={undo}><Undo2/>वापस करें</button></div>}</div>
+ {card.documents.length>0&&<><h3>कागज़ों की तैयारी</h3><p>आपके जवाब के अनुसार · बदलने के लिए दबाएँ</p>
+ {card.documents.map(d=><ProofRow key={d.key} row={d} changed={!!diff?.changedProofs.includes(d.key)} edit={()=>edit(d.key)}/>)}
+ <p className="small">पूरी सूची और विकल्प बोर्ड से पूछें।</p></>}
+ <div className="buttons"><button className="outline" onClick={()=>edit()}><Pencil/>जवाब बदलें</button><a className="primary" href={sources.HELP.url} target="_blank" rel="noreferrer">बोर्ड के संपर्क<ArrowUpRight/></a></div>
+ <SourceDrawer card={card}/><p>{card.disclaimerHi}</p>
+ </div></section>
+}

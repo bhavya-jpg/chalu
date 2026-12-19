@@ -1,0 +1,24 @@
+import {z} from "zod"
+import {fields} from "../shared/types"
+import {schema,allowed} from "../shared/validate"
+import {istDate} from "../shared/sources"
+import {evaluate} from "../shared/evaluate"
+import {prompt} from "../shared/copy"
+import {speak} from "../aws/polly"
+import {endpoint,Failure} from "./http"
+const request=z.discriminatedUnion("kind",[
+ z.strictObject({kind:z.literal("question"),field:z.enum([...fields,"intro"])}),
+ z.strictObject({kind:z.literal("confirmation"),field:z.enum(fields),value:z.string().max(20)}),
+ z.strictObject({kind:z.literal("result"),answers:schema})
+])
+export const handler=endpoint("speak",async input=>{
+ const s=request.parse(input)
+ if(s.kind==="confirmation"){
+ if(!allowed(s.field,s.value))throw new Failure(400)
+ return speak(prompt({...s,value:s.value}))
+ }
+ if(s.kind==="question")return speak(prompt(s))
+ const card=evaluate(s.answers,istDate(new Date()))
+ if("kind" in card)throw new Failure(400)
+ return speak(prompt(s,card))
+})
