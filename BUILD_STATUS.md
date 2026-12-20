@@ -60,3 +60,12 @@ The npm optional peer resolver crashed. Project .npmrc selects legacy peer resol
 - [ ] Test the live site with a consenting person on physical hardware, including microphone permission, denial, actual volume, noise and pronunciation. Use fictional answers.
 - [ ] Check the final form deadline and team verification. Review the recording and latest Board directions. Obtain team authorization for GitHub, YouTube and submission. See docs/SUBMISSION.md.
 - [ ] Monitor credit usage and AWS costs. Disable speech and remove deployment grants when judging is over. No budget alarm was created. See docs/DEPLOY.md.
+
+## Chalu V2 · 20 December
+
+- [x] Created redesign/chalu-v2 at d132f41. Inspected the existing screens, microphone, playback, state, consent, evaluation and tests. Keep backend, production infrastructure and V1 hosting unchanged during development. Reviewed design references and licensed Commons photographs.
+- [x] Built an isolated assistant layout, a canvas voice orb driven by the existing capture amplitude and a two-column Haq Card with an editable document list. Preserved confirmed choices, source links and undo. No backend changes.
+- [x] Added the home page, rights, winter, how it works and about pages, conversation turns and route tests. All unit and browser tests passed.
+- [x] Deployed V2 to Amplify (job 4) and repeated the browser tests and a full voice conversation on production. V1 package kept for rollback.
+- [x] Recorded the demo with the presenter's voice and prepared the submission folder.
+- [ ] Publish the repository, upload the video and submit the form. Each needs the team.

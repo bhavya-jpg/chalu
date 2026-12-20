@@ -1,0 +1,224 @@
+1
+00:00:00,050 --> 00:00:02,350
+Imagine waking up one winter morning
+
+2
+00:00:02,350 --> 00:00:05,050
+and finding that your work has stopped.
+
+3
+00:00:05,150 --> 00:00:07,200
+For thousands of construction workers in Delhi,
+
+4
+00:00:07,200 --> 00:00:08,700
+this means losing their daily income.
+
+5
+00:00:09,250 --> 00:00:12,750
+Accessing government welfare isn't always as simple as filling out a form.
+
+6
+00:00:12,800 --> 00:00:15,950
+That's why we built Chalu, a Hindi-first voice assistant
+
+7
+00:00:16,000 --> 00:00:19,750
+that helps construction workers understand their labour card renewal requirements
+
+8
+00:00:19,750 --> 00:00:21,650
+and know exactly what to do next.
+
+9
+00:00:21,700 --> 00:00:23,150
+Let me show you how it works.
+
+10
+00:00:23,150 --> 00:00:26,900
+I tap to speak, and Chalu asks its first question in Hindi.
+
+11
+00:00:26,900 --> 00:00:27,920
+I just answer.
+
+12
+00:00:27,920 --> 00:00:34,697
+क्या आपने दिल्ली में निर्माण का काम किया है?
+Have you done construction work in Delhi? You can say yes, no, or don’t know.
+
+13
+00:00:36,061 --> 00:00:38,361
+हाँ, मैंने दिल्ली में काम किया है।
+Yes, I have worked in Delhi.
+
+14
+00:00:39,682 --> 00:00:42,683
+मैंने सुना, “हाँ।” क्या यह सही है?
+I heard “yes.” Is that right?
+
+15
+00:00:42,683 --> 00:00:44,333
+It repeats what it heard,
+
+16
+00:00:44,333 --> 00:00:46,533
+and nothing counts until I confirm.
+
+17
+00:00:46,883 --> 00:00:49,133
+मेरी उम्र 35 साल है।
+I’m 35 years old.
+
+18
+00:00:49,133 --> 00:00:51,583
+मैंने सुना, “18 से 59।”
+I heard “18 to 59.”
+
+19
+00:00:51,933 --> 00:00:54,533
+मैं ठेकेदार के साथ काम करता हूँ।
+I work with a contractor.
+
+20
+00:00:54,533 --> 00:00:57,283
+मैंने सुना, “ठेकेदार या कंपनी के साथ।”
+I heard “with a contractor or company.”
+
+21
+00:00:57,633 --> 00:01:00,633
+हाँ, मैंने 90 दिन से ज़्यादा काम किया है।
+Yes, I’ve worked more than 90 days.
+
+22
+00:01:00,633 --> 00:01:02,283
+मैंने सुना, “हाँ।”
+I heard “yes.”
+
+23
+00:01:02,283 --> 00:01:03,483
+Now watch this.
+
+24
+00:01:03,483 --> 00:01:06,233
+I say my card was made in 2023.
+
+25
+00:01:06,583 --> 00:01:09,733
+मेरा लेबर कार्ड 2023 में बना था।
+My labour card was made in 2023.
+
+26
+00:01:09,733 --> 00:01:12,683
+कार्ड बनने के बाद रिन्यू हुआ था?
+Was it renewed after it was made?
+
+27
+00:01:12,683 --> 00:01:14,243
+But that’s when it was made,
+
+28
+00:01:14,403 --> 00:01:16,253
+not when it was renewed.
+
+29
+00:01:16,303 --> 00:01:18,003
+So Chalu doesn’t guess.
+
+30
+00:01:18,053 --> 00:01:19,203
+It asks again.
+
+31
+00:01:19,553 --> 00:01:21,803
+एक साल से ज़्यादा हो गया।
+It’s been more than a year.
+
+32
+00:01:21,803 --> 00:01:24,553
+मैंने सुना, “एक साल या ज़्यादा।”
+I heard “a year or more.”
+
+33
+00:01:24,903 --> 00:01:26,703
+हाँ, मेरे पास है।
+Yes, I have it.
+
+34
+00:01:26,703 --> 00:01:28,753
+मैंने सुना, “मेरे पास है।”
+I heard “I have it.”
+
+35
+00:01:28,753 --> 00:01:30,703
+And this is my Haq Card:
+
+36
+00:01:30,753 --> 00:01:32,003
+what to check,
+
+37
+00:01:32,003 --> 00:01:33,603
+which papers I have,
+
+38
+00:01:33,603 --> 00:01:36,153
+and my next step, with links to official sources.
+
+39
+00:01:36,153 --> 00:01:38,703
+Now I say I don’t have my work certificate.
+
+40
+00:01:39,053 --> 00:01:42,153
+मेरे पास काम का सर्टिफिकेट नहीं है।
+I don’t have a work certificate.
+
+41
+00:01:42,153 --> 00:01:45,303
+काम का प्रमाण आपके पास नहीं है। सही है?
+You don’t have proof of work. Is that right?
+
+42
+00:01:45,303 --> 00:01:46,903
+Only that paper changes,
+
+43
+00:01:46,903 --> 00:01:48,353
+and my next step updates.
+
+44
+00:01:48,353 --> 00:01:49,753
+And I can undo it.
+
+45
+00:01:49,773 --> 00:01:52,573
+Behind this simple conversation,
+
+46
+00:01:52,673 --> 00:01:56,373
+Chalu uses Sarvam AI for Hindi speech recognition and synthesis,
+
+47
+00:01:56,423 --> 00:01:59,573
+AWS Lambda and API Gateway for backend processing,
+
+48
+00:01:59,573 --> 00:02:01,623
+and AWS Amplify for deployment.
+
+49
+00:02:01,673 --> 00:02:06,523
+A deterministic decision engine ensures that AI doesn’t invent welfare eligibility.
+
+50
+00:02:06,523 --> 00:02:09,523
+Chalu doesn’t replace the government’s portal or guarantee benefits.
+
+51
+00:02:09,573 --> 00:02:13,673
+It helps workers understand the next step without navigating complicated paperwork.
+
+52
+00:02:13,723 --> 00:02:17,533
+Because when work stops, access to your rights shouldn’t.

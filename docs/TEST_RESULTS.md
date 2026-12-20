@@ -2,6 +2,20 @@
 
 The test machine ran macOS arm64, Node 24.1.0, npm 11.3.0, Docker and AWS SAM CLI 1.175.0. All assessment data was fictional. No workers or live participants were involved. The tests covered local builds and the public HTTPS deployment. Phone hardware, human speech and field accuracy remain unverified.
 
+## V2 redesign · 20 December 2026
+
+The V2 frontend is live on the same Amplify app through manual job 4. The Lambda functions, API and rules did not change. The V1 package is kept locally for rollback.
+
+| Check | Evidence |
+| --- | --- |
+| Unit tests | 51 passed |
+| Browser tests, local and production | 18 passed on each |
+| Direct links | All seven pages return 200 on the live site |
+| Hosted voice | A complete conversation using a consenting team member's recorded Hindi answers. Eight recognition requests returned the expected choice or follow-up |
+| AWS logs | All 30 voice and result requests in that conversation matched successful Lambda log entries |
+
+The answers were played into the browser microphone by a script. Live speech on a physical phone, noisy sites and testing with construction workers remain outstanding.
+
 ## Production verification · AWS Mumbai
 
 The [Amplify frontend](https://main.d1manq7sst6xy7.amplifyapp.com) is connected to the [API Gateway health endpoint](https://9o4drf2ay3.execute-api.ap-south-1.amazonaws.com/api/health). The response reported lambda mode, Sarvam, voice available and rules version 2026-12-19.1. The initial deployment returned a transient 404 as the stage propagated. The subsequent checks passed. The first Amplify upload failed and two pending jobs were cancelled. A new upload succeeded with job 3.

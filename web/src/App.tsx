@@ -7,7 +7,8 @@ import {
   VolumeX,
   Square,
   Mic,
-  HardHat,
+  ArrowRight,
+  LockKeyhole,
 } from "lucide-react";
 import type {
   Health,
@@ -30,12 +31,22 @@ import { Check, Summary } from "./views/Check";
 import { Result, type Snapshot, type Undo } from "./views/Result";
 import { MicButton, type Phase } from "./components/MicButton";
 
-type Screen = "home" | "consent" | "check" | "result" | "menu";
+import {currentRoute,routes,pageFor,type Screen,type PageName} from "./routes";
+import {Brand, Navigation} from "./components/Navigation";
+import {orbState,VoiceStage} from "./components/Orb";
+import {InfoPage,Footer} from "./views/Info";
+
 export function App() {
   const [askCode, setAskCode] = useState(false);
   const [health, setHealth] = useState<Health>();
   const [mismatch, setMismatch] = useState(false);
-  const [screen, setScreen] = useState<Screen>("home");
+  const [screen, renderScreen] = useState<Screen>(currentRoute);
+  const page=pageFor(screen);
+  function setScreen(next:Screen,replace=false){
+    const path=routes[pageFor(next)][0];
+    if(location.pathname!==path) history[replace?"replaceState":"pushState"](null,"",path);
+    renderScreen(next);
+  }
   const [a, setA] = useState<Answers>({});
   const [field, setField] = useState<Field>("delhi");
   const [candidate, setCandidate] = useState<Value>();
@@ -110,7 +121,20 @@ export function App() {
       document.removeEventListener("visibilitychange", hide);
     };
   }, []);
+  function navigate(to:PageName){
+    cancel();
+    setCandidate(undefined);setFollow(false);setEditing(undefined);
+    if(snapshot)setA(snapshot.a);
+    setScreen(to);
+  }
+  useEffect(()=>{
+    const pop=()=>{cancel();setCandidate(undefined);setFollow(false);setEditing(undefined);
+      if(snapshot)setA(snapshot.a);renderScreen(currentRoute());};
+    window.addEventListener("popstate",pop);
+    return ()=>window.removeEventListener("popstate",pop);
+  },[snapshot]);
   useLayoutEffect(() => {
+    document.title=routes[page][1]+" · चालू";
     window.scrollTo(0, 0);
     const title = main.current?.querySelector("h1,h2");
     if (title instanceof HTMLElement) {
@@ -121,7 +145,7 @@ export function App() {
   function reset() {
     cancel();
     setA({});
-    setScreen("home");
+    setScreen("home",true);
     setField("delhi");
     setVoice(false);
     setConsent(false);
@@ -243,7 +267,7 @@ export function App() {
       setEditing(undefined);
       setA(updated);
       setCandidate(undefined);
-      setScreen("result");
+      setScreen("result",!!editing);
       if (
         !muted &&
         cloud &&
@@ -271,6 +295,7 @@ export function App() {
   }
   async function record() {
     if (!consent) {
+      cancel();
       setScreen("consent");
       return;
     }
@@ -350,17 +375,16 @@ export function App() {
         बोलकर जवाब दें
       </button>
     ) : null;
+  const publicPage=["home","winter","rights","how","about"].includes(screen)
+  function start(byVoice:boolean){
+    cancel();setEditing(undefined);setCandidate(undefined);setFollow(false);
+    if(snapshot){setA({});setSnapshot(undefined);setPrevious(undefined);setField("delhi");}
+    setVoice(false);setScreen(byVoice?"consent":"check");
+  }
   return (
     <MotionConfig reducedMotion="user">
       <div className={"shell page-" + screen}>
-        <header>
-          <div className="brand">
-            <HardHat aria-hidden size={38} strokeWidth={2.1} />
-            चालू
-          </div>
-          {screen === "home" ? (
-            listen
-          ) : (
+        {publicPage?<Navigation page={page} go={navigate} listen={listen}/>:<header className="app-header"><div className="wrap bar"><Brand go={navigate}/>
             <div className="head-actions">
               {(cloud || browser) && (
                 <button
@@ -379,10 +403,10 @@ export function App() {
                 नई जाँच
               </button>
             </div>
-          )}
-        </header>
-        <main ref={main}>
-          {screen !== "home" && screen !== "result" && (
+          </div>
+        </header>}
+        <main ref={main} className={publicPage?"public":"workspace-main wrap"} data-screen={screen}>
+          {!publicPage && screen !== "result" && (
             <button className="back" onClick={back}>
               <ArrowLeft />
               पीछे
@@ -408,26 +432,24 @@ export function App() {
               </button>
             </section>
           )}
-          {screen === "home" && (
-            <Home
-              start={(byVoice) => {
-                cancel();
-                setScreen(byVoice ? "consent" : "check");
-              }}
-              voice={input}
-            />
-          )}
+          {screen==="home"&&<Home start={start} voice={input} go={navigate}/>}
+          {(screen==="rights"||screen==="winter"||screen==="how"||screen==="about")&&<InfoPage page={screen} go={navigate}/>}
+          {screen==="result"&&!snapshot&&<section className="empty-card">
+          <LockKeyhole/><h1>आपकी हक़ पर्ची</h1>
+          <p>जाँच पूरी होने पर आपकी पर्ची यहाँ दिखेगी। पेज फिर खोलने पर पुराने जवाब नहीं मिलेंगे।</p>
+          <div className="buttons"><button className="primary" onClick={()=>start(true)}><Mic/>बोलकर शुरू करें</button><button className="outline" onClick={()=>start(false)}>बटन से जवाब दें<ArrowRight/></button></div></section>}
           {screen === "consent" && (
-            <section className="column consent">
-              <Mic size={40} />
+            <section className="workspace consent">
+              <VoiceStage state={message?"error":"ready"}/>
+              <div className="work-body"><div className="kicker">आवाज़ सहायक</div>
               <h1>{input ? "बोलकर जवाब दें" : "माइक अभी उपलब्ध नहीं है"}</h1>
               {input ? (
                 <>
                   <p>
-                    माइक दबाने पर हर बार अधिकतम 5 सेकंड की रिकॉर्डिंग आवाज़ समझने के लिए
+                    माइक दबाने पर हर बार अधिकतम 5 सेकंड की रिकॉर्डिंग आवाज़ समझने के लिए{" "}
                     {service} को भेजी जाएगी। अगला जवाब अपने आप रिकॉर्ड नहीं होगा।
                   </p>
-                  <p>{warning}</p>
+                  <p>{warning} पेज फिर खोलने पर जवाब मिट जाएँगे।</p>
                   {health?.mode !== "local" && codeInput}
                   <button
                     className="primary"
@@ -461,11 +483,12 @@ export function App() {
               >
                 बटन से जवाब दें
               </button>
-            </section>
+              </div></section>
           )}
           {screen === "check" && (
             <Check
               {...{ a, field, candidate, follow, pick, mic, listen }}
+              state={orbState(phase,!!message,!!candidate,voice)} level={level}
               edit={!!editing}
               redo={() => {
                 cancel();
@@ -513,8 +536,8 @@ export function App() {
               }}
             />
           )}
-          {cloud && <p className="small foot">आवाज़ की सेवा · {service}</p>}
-          {screen !== "home" && !cloud && (
+          {!publicPage && cloud && <p className="small foot">आवाज़ की सेवा · {service}</p>}
+          {!publicPage && !cloud && (
             <p className="small foot">
               {service} आवाज़ सेवा बंद है।{" "}
               {browser ? "सुनने के लिए फ़ोन की आवाज़ है।" : "हिंदी ऑडियो उपलब्ध नहीं है।"}{" "}
@@ -522,6 +545,7 @@ export function App() {
             </p>
           )}
         </main>
+        {publicPage&&<Footer go={navigate}/>}
       </div>
     </MotionConfig>
   );

@@ -50,7 +50,8 @@ for (const name of ["evaluate", "recognize", "speak"])
   pack(name, "api/dist/" + name, ["index.js"]);
 const web = "web/dist";
 const files = readdirSync(web, { recursive: true }).filter(
-  (f) => !lstatSync(join(web, f)).isDirectory(),
+  // Finder writes this metadata file. It is never published.
+  (f) => !lstatSync(join(web, f)).isDirectory() && !/(^|\/)\.DS_Store$/.test(f),
 );
 if (!files.includes("index.html")) throw Error("Build the web app first");
 const api =

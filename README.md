@@ -8,7 +8,7 @@ Choose **बटन से जवाब दें** to try the full assessment wi
 
 The Amplify site uses a deployed API Gateway HTTP API and three Lambda functions. The six-group conversation with Simran passed over production HTTPS using synthetic Hindi and Hinglish answers. All 37 request IDs from that run matched successful Lambda logs. Physical phone and human speech testing remain outstanding.
 
-[Demo script](docs/DEMO.md) · [Measured results](docs/TEST_RESULTS.md) · [Deployment](docs/DEPLOY.md) · [AWS access](docs/AWS_ACCESS.md) · [Submission checklist](docs/SUBMISSION.md) · [AI and asset credits](CREDITS.md)
+The V2 site has a home page, voice assistant, Haq Card and four short information pages, each with its own link. [Submission folder](submission/START-HERE.md) · [Demo script](docs/DEMO.md) · [Measured results](docs/TEST_RESULTS.md) · [Deployment](docs/DEPLOY.md) · [AWS access](docs/AWS_ACCESS.md) · [Submission checklist](docs/SUBMISSION.md) · [AI and asset credits](CREDITS.md)
 
 ## Start here
 
@@ -118,6 +118,10 @@ npm run smoke:voice -- /private/path/answer.pcm
 Only after a successful smoke test, restart with `VOICE_ENABLED=true npm run dev`. This uncoded mode is for localhost only. Never tunnel it or bind to a public interface. Health reports configuration, not an ongoing provider probe. Stop the server to disable it. Delete private samples after testing. Shell environment variables override the root .env. No server secret belongs in VITE variables.
 
 If access fails, check the temporary profile session, permissions, service availability and region before retrying. No automatic regional failover. If the microphone is denied, the clip is silent, the request times out or playback is blocked, use the visible buttons, or use सुनें after a user gesture. Microphone capture requires localhost or HTTPS. Test with real phone speakers before claiming audible output.
+
+## Recording a demo
+
+`scripts/capture-demo.mjs` drives the app in Chromium, plays recorded answers into the microphone and saves the screen, the app's replies and event timestamps under ignored `captures/`. It records real recognition and speech, so it uses Sarvam credit. Set `ANSWERS`, `OUT` and `BASE`. A hosted `BASE` also needs `DEMO_CODE_FILE`.
 
 ## Scope and sources
 

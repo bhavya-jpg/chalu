@@ -5,6 +5,7 @@ import { sources } from "@shared/sources";
 import { ProofRow } from "../components/ProofRow";
 import { SourceDrawer } from "../components/SourceDrawer";
 import { ArrowUpRight, Undo2, Pencil, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 export type Snapshot = { a: Answers; card: Card; local: boolean };
 export type Undo = Snapshot & { field: Field };
@@ -22,18 +23,19 @@ export function Result({
   listen: ReactNode;
 }) {
   const { card, local, a } = current;
+  const reduce = useReducedMotion();
   const diff = previous && diffCards(previous.card, card);
   const key = previous?.field;
   return (
-    <section className="result">
+    <motion.section className="result" initial={reduce?false:{y:10,opacity:.72}} animate={{y:0,opacity:1}} transition={{duration:.25}}>
       <div className="between">
         <h1>आपकी हक़ पर्ची</h1>
         {listen}
       </div>
       <p>जानकारी के लिए • सरकारी प्रमाण नहीं{local ? " · इस फ़ोन पर जाँच" : ""}</p>
       <div className="sheet">
-        <div className="reminder">
-          <h2>{card.headlineHi}</h2>
+        <div className="verdict"><div className="reminder">
+          <h2 data-spoken-text>{card.headlineHi}</h2>
           {card.reasons.map((r) => (
             <p key={r.code}>{r.textHi}</p>
           ))}
@@ -45,7 +47,7 @@ export function Result({
           </b>
           <h3>{card.nextActionHi}</h3>
         </div>
-        <div role="status" aria-live="polite">
+        </div><div className="documents"><div role="status" aria-live="polite">
           {previous && key && (
             <div className="change">
               <span>
@@ -64,13 +66,14 @@ export function Result({
           <>
             <h3>कागज़ों की तैयारी</h3>
             <p>आपके जवाब के अनुसार · बदलने के लिए दबाएँ</p>
-            {card.documents.map((d) => (
+            {card.documents.map((d, i) => (
+              <motion.div key={d.key} initial={reduce || previous ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.32, delay: 0.25 + i * 0.09 }}>
               <ProofRow
-                key={d.key}
                 row={d}
                 changed={!!diff?.changedProofs.includes(d.key)}
                 edit={() => edit(d.key)}
               />
+              </motion.div>
             ))}
             <p className="small">पूरी सूची और विकल्प बोर्ड से पूछें।</p>
           </>
@@ -91,8 +94,8 @@ export function Result({
           </a>
         </div>
         <SourceDrawer card={card} />
-        <p>{card.disclaimerHi}</p>
+        <p className="small">{card.disclaimerHi}</p></div>
       </div>
-    </section>
+    </motion.section>
   );
 }

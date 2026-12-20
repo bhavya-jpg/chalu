@@ -312,3 +312,30 @@ test.describe("Chromium microphone permissions", () => {
     );
   }
 });
+
+test("V2 routes open directly, navigate, go back and never overflow", async ({ page: p }) => {
+  const errors: string[] = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  for (const route of ["/", "/assistant", "/haq-card", "/rights", "/winter", "/how-it-works", "/about"]) {
+    for (const width of [320, 1440]) {
+      await p.setViewportSize({ width, height: 800 });
+      await p.goto(route);
+      await expect(p.locator("h1")).toBeVisible();
+      expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+  await p.goto("/");
+  await p.locator("#links").getByRole("link", { name: "अपने हक़ जानें" }).click();
+  await expect(p).toHaveURL(/rights$/);
+  await p.goBack();
+  await expect(p.locator("h1")).toContainText("लेबर कार्ड");
+  expect(errors).toEqual([]);
+});
+test("home sample slip follows the shared rules", async ({ page: p }) => {
+  await p.goto("/");
+  const work = p.getByRole("group", { name: "काम का प्रमाण" });
+  await work.getByRole("button", { name: "जुटाना है" }).click();
+  await expect(p.locator(".slip-next")).toContainText("ठेकेदार से काम का प्रमाण पूछें");
+  await work.getByRole("button", { name: "पास है" }).click();
+  await expect(p.locator(".slip-next")).toContainText("पिछली रसीद देखें");
+});
