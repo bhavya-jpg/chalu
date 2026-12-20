@@ -18,4 +18,4 @@ Do not add CloudFormation or S3 write grants just to use the direct path. If usi
 
 ## Status
 
-The first attempt was blocked at Amplify app, HTTP API and IAM execution role creation. The S3 and stack discovery paths also returned AccessDenied. Use the latest BUILD_STATUS.md for subsequent attempts.
+On 20 December the team granted the direct path permissions. The original SSO session worked without another sign-in. The direct ZIP release succeeded in Mumbai with no CloudFormation stack or team-managed artifact bucket. The release also used amplify:ListJobs and amplify:StopJob to clear unfinished upload jobs, logs:DescribeLogGroups to confirm retention and logs:FilterLogEvents to verify successful request IDs. No additional access is needed for the live review. Remove temporary deployment access after review according to team policy.

@@ -1,0 +1,103 @@
+1
+00:00:00,323 --> 00:00:05,837
+A Delhi construction worker remembers getting a labour card in 2023. When did he last renew it?
+
+2
+00:00:05,837 --> 00:00:10,898
+Chalu helps him prepare for a Board visit. No ID numbers, bank details or document uploads.
+
+3
+00:00:10,898 --> 00:00:16,095
+This AWS demo uses live Sarvam speech and synthetic answers. Recording requires a tap.
+
+4
+00:00:16,095 --> 00:00:23,308
+Simran asks in Hindi whether he worked in construction in Delhi.
+
+5
+00:00:23,308 --> 00:00:31,463
+He says yes. Sarvam recognizes his answer. He checks the interpretation before confirming.
+
+6
+00:00:31,463 --> 00:00:34,427
+He can switch to touch at any time. He is between 18 and 59.
+
+7
+00:00:34,427 --> 00:00:38,292
+He gives an age range instead of a date of birth.
+
+8
+00:00:38,292 --> 00:00:42,160
+He works through a contractor. This determines who can help with proof.
+
+9
+00:00:42,160 --> 00:00:46,043
+He reports at least 90 days of construction work in the past twelve months.
+
+10
+00:00:46,043 --> 00:00:49,909
+He previously received a Delhi construction worker card.
+
+11
+00:00:49,909 --> 00:00:55,478
+He remembers 2023. The year the card was issued cannot establish his last renewal.
+
+12
+00:00:55,478 --> 00:01:00,943
+Chalu asks again. He confirms the last issue or renewal was at least one year ago.
+
+13
+00:01:00,943 --> 00:01:04,409
+He has proof of age.
+
+14
+00:01:04,409 --> 00:01:07,875
+He has proof of his Delhi address.
+
+15
+00:01:07,875 --> 00:01:11,518
+He is unsure about proof of work.
+
+16
+00:01:11,518 --> 00:01:17,122
+His unofficial Haq Card suggests checking the renewal date. Chalu cannot access Board records.
+
+17
+00:01:17,122 --> 00:01:21,261
+He remembers one detail. Only the work proof row needs a correction.
+
+18
+00:01:21,261 --> 00:01:31,719
+He says he does not have a certificate from the contractor.
+
+19
+00:01:31,719 --> 00:01:37,265
+Simran reads back the proposed correction. He confirms it.
+
+20
+00:01:37,265 --> 00:01:44,170
+The next step changes. Ask the contractor for proof and check alternatives with the Board.
+
+21
+00:01:44,170 --> 00:01:49,591
+The renewal reminder and both existing proofs stay the same.
+
+22
+00:01:49,591 --> 00:01:53,537
+Undo restores his earlier checklist.
+
+23
+00:01:53,537 --> 00:02:00,803
+The official sources are one tap away. This check cannot confirm membership, benefits or payments.
+
+24
+00:02:00,803 --> 00:02:04,718
+Reset clears the answers so someone else can use the same phone.
+
+25
+00:02:04,718 --> 00:02:10,941
+The Amplify site called API Gateway and AWS Lambda twice. These request IDs came from this run.
+
+26
+00:02:10,941 --> 00:02:18,680
+Chalu gives the worker a checklist, a reason and someone to ask.

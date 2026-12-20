@@ -1,6 +1,6 @@
-# Demo script · 2 minutes 21 seconds
+# Demo script · 2 minutes 19 seconds
 
-**Local review file** `captures/chalu-voice.mp4` with [English captions](VOICE_DEMO.srt). Keep one set of captions on screen. The recording uses fictional synthetic answers and real Sarvam recognition and Simran audio. Playwright captured the browser. The actual response MP3s and synthetic inputs were mixed into the silent screen capture at their observed playback and recording times. The demo mutes two prompts partway through to show touch controls. The evaluation endpoint went to SAM in Docker, while the other routes went to local Node. There is no production deployment claim.
+**Hosted review file** `captures/chalu-aws-demo.mp4` with [English captions](PRODUCTION_DEMO.srt). Keep one set of captions on screen. The recording uses fictional synthetic answers and real Sarvam recognition and Simran audio. Playwright captured the browser. The actual response MP3s and synthetic inputs were mixed into the silent screen capture at their observed playback and recording times. The demo mutes two prompts partway through to show touch controls. The browser ran the deployed Amplify site. The request summary at the end uses the actual HTTP responses captured during this run. The masked field keeps the private code out of view.
 
 | Time | What to show and say |
 | --- | --- |
@@ -11,9 +11,9 @@
 | 0:51–1:02 | Say “दो हज़ार तेईस में बना था।” Show the follow-up. The issue year cannot establish renewal. The fictional worker confirms **एक साल या ज़्यादा**. |
 | 1:02–1:19 | Select **मेरे पास है** for age and address, then **पता नहीं** for work. Show **रिन्यूअल की तारीख जाँचें**. Explain that Chalu cannot access Board records. |
 | 1:19–1:52 | Unmute and tap **काम का प्रमाण**. Say “ठेकेदार का सर्टिफिकेट नहीं है।” Wait for Simran’s read-back. Confirm. Show the changed action, two unchanged proofs and unchanged renewal reminder. |
-| 1:52–2:07 | Tap **वापस करें**, open **यह क्यों बताया?** and show the Board links and disclaimer. Tap **नई जाँच** for a shared phone. |
-| 2:07–2:21 | Show the two real request IDs and the actual execution mode. “AWS SAM ran the evaluation Lambda locally in Docker. Sarvam handled Hindi speech. The worker leaves with a checklist and a next step.” |
+| 1:52–2:05 | Tap **वापस करें**, open **यह क्यों बताया?** and show the Board links and disclaimer. Tap **नई जाँच** for a shared phone. |
+| 2:05–2:19 | Show the two real request IDs and the actual execution mode. “Amplify served the app. API Gateway routed both checks to Lambda. The worker leaves with a checklist and a next step.” |
 
-If a cloud deployment becomes available, re-record the evidence with fresh API responses and matching Lambda log entries. Keep request bodies, identifiers, account details and secrets off screen. For a human recording obtain consent and use fictional answers. Check audio, subtitles, duration and signed-out visibility before submission.
+For another recording use fresh request IDs from that run. Keep request bodies, identifiers, account details and secrets off screen. For a human recording obtain consent and use fictional answers. Check audio, subtitles, duration and signed-out visibility before submission.
 
-The older `captures/chalu-review.mp4` and [DEMO.srt](DEMO.srt) show a silent touch-only walkthrough. Reproduce that earlier format with a built site, SAM on port 3001, Playwright Chromium, FFmpeg and `node scripts/record-demo.mjs`. That script does not generate the new voice recording.
+The earlier local voice recording `captures/chalu-voice.mp4` has separate [local subtitles](VOICE_DEMO.srt) and shows SAM in Docker. The older `captures/chalu-review.mp4` and [DEMO.srt](DEMO.srt) show a silent touch-only walkthrough. Reproduce that earlier format with a built site, SAM on port 3001, Playwright Chromium, FFmpeg and `node scripts/record-demo.mjs`. That script does not generate the new voice recording.

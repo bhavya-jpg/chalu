@@ -1,6 +1,19 @@
 # Chalu release runbook
 
-The deployment target is ap-south-1. The team’s SSO session authenticated. Resource creation was denied. See [project permissions](AWS_ACCESS.md) and [the evidence](TEST_RESULTS.md). Use the team account and project roles only. Choose either SAM or direct ZIP deployment to avoid duplicate resources.
+## Current release
+
+[Production site](https://main.d1manq7sst6xy7.amplifyapp.com) · [Health endpoint](https://9o4drf2ay3.execute-api.ap-south-1.amazonaws.com/api/health) · ap-south-1
+
+The team deployed **chalu-winter** directly, via Amplify manual job 3 and Lambda ZIPs. The API uses the default stage. SSO access was sufficient after the team updated permissions. The direct deployment has no CloudFormation stack or team artifact bucket. See [permissions](AWS_ACCESS.md) and [production evidence](TEST_RESULTS.md). Do not run a second deployment from SAM over these resources.
+
+For updates, select the existing app, main branch, HTTP API and three chalu-winter functions. Preserve their identities, IAM roles, environment settings, CORS and throttles. Back up the previous build artifacts before updating code. Keep speech behind the temporary code. Set these public variables for the build and tests.
+
+```sh
+export API_ID=9o4drf2ay3
+export AMPLIFY_ORIGIN=https://main.d1manq7sst6xy7.amplifyapp.com
+```
+
+The following instructions also cover first-time provisioning in an authorized account. Skip all creation steps when updating the existing deployment.
 
 ## Preflight
 

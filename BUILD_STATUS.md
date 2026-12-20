@@ -1,5 +1,9 @@
 # Chalu · build status
 
+**Live on AWS as of 20 December 2026.** [Open Chalu](https://main.d1manq7sst6xy7.amplifyapp.com) · [Production evidence](docs/TEST_RESULTS.md) · [Submission checklist](docs/SUBMISSION.md)
+
+## Initial implementation
+
 19 December 2026 IST. Read CHALU_IMPLEMENTATION.md in full. The original brief was the only supplied file. Initialized local Git. No remote publication, account changes, stack deployment or submission. The latest user decision makes Sarvam the primary voice provider. AWS speech remains an explicit configuration option.
 
 ## Completed and checked
@@ -40,10 +44,19 @@ The npm optional peer resolver crashed. Project .npmrc selects legacy peer resol
 
 - [x] Release verification at 16:54 IST. Extracted captures/chalu-source.zip into a new temporary directory without .env or installed dependencies. npm ci, typecheck, all 51 tests, the production build and offline packaging succeeded. STS still authenticated and the quota remained 10 total and 10 unreserved. App, stack and role inspection remained unavailable.
 
-## Resume here
+## Deployment retry · 20 December, 17:15 IST
 
-- [ ] Once the team grants the permissions in docs/AWS_ACCESS.md, check the named profile and resource ownership. Continue the release using docs/DEPLOY.md. No public AWS app or API exists from this run. No credentials are needed in chat.
-- [ ] Test the real Amplify URL and API Gateway calls, record Lambda log IDs, then repeat with a consenting person on a physical phone. Cloud charges and spending alerts remain unverified.
-- [ ] Confirm event form, team verification, judging requirements and latest Board directions. Obtain publication authorization before GitHub, YouTube or submission. Review docs/SUBMISSION.md.
+- [x] New team permissions verified with the existing SSO session in Mumbai. No new login. Project discovery succeeded and no matching resources were found. Created the Chalu Amplify app and main branch, HTTP API and first evaluation role. CloudFormation stack inspection remains denied. Proceeding by direct ZIP upload. Limit remains 10 total and 10 unreserved.
+- [x] Three dedicated Lambda roles limited to their own log streams, three-day log retention and three Node 22 arm64 Lambda functions created. ZIP checksums verified. Built a separate production frontend package with the Mumbai HTTP API base and passed the browser secret check.
+- [x] Four API routes deployed with scoped Lambda invocation permissions, CORS and verified stage limits. An initial 404 during propagation cleared. GET health returned mode lambda. HTTP 200 CHECK_RENEWAL for evaluation fbde65df and correction ffabe401. Invalid input 400, disabled voice 503. The approved origin received the CORS grant and a disallowed test origin did not. Retried the unsuccessful initial Amplify upload with curl via private stdin. Upload returned 200.
+- [x] Amplify job 3 succeeded. https://main.d1manq7sst6xy7.amplifyapp.com returned the expected HTML over valid HTTPS. Voice enabled in the speech Lambdas with the private credential and temporary code, capability flags only in evaluate. Missing and incorrect codes returned 403 on both speech routes.
+- [x] Lambda code hashes and private settings matched all three intended configurations. Verified three-day log retention and found both successful smoke IDs in CloudWatch. Typecheck and 51 tests passed. Production HTTPS passed 16 Chromium cases and a separate iPhone 13 WebKit touch journey with correction, undo and reset. WebKit returned HTTP 200 from the deployed API for bd59ea83 and 6aafc59a.
+- [x] Production voice completed all six groups in mobile Chromium emulation. All 12 synthetic inputs behaved as expected. Median recognition time 418 ms, median playback request 714 ms. Browser observed 23 playback starts. Work correction regenerated the card, exact undo and reset passed. Matched 37 successful request IDs in CloudWatch. Reviewed desktop and mobile rendering.
+- [x] Downloaded all 16 Amplify frontend files over verified HTTPS. They were byte-identical to the production package and contained neither the Sarvam API key nor the demo code. The temporary voice code stays in a private, ignored local file. No credentials were added to Git.
+- [x] Hosted recording captures/chalu-aws-demo.mp4 complete, 138.68 seconds with Hindi audio and English captions. The deployed site's two evaluation responses matched CloudWatch entries 7e1b1885 and c47f2a9a. Reviewed rendered frames and audio levels. Generated docs/PRODUCTION_DEMO.srt and updated the writeup. Estimated cumulative Sarvam use is 10–12 credits before rounding. No purchase or top-up.
 
-Use `VOICE_ENABLED=true npm run dev` for an isolated voice session with the private root .env and free ports 5173 and 8787. Use `npm run dev` with voice disabled for touch-only testing. The separate local voice preview uses port 5180 while this session remains active.
+## Remaining team actions
+
+- [ ] Test the live site with a consenting person on physical hardware, including microphone permission, denial, actual volume, noise and pronunciation. Use fictional answers.
+- [ ] Check the final form deadline and team verification. Review the recording and latest Board directions. Obtain team authorization for GitHub, YouTube and submission. See docs/SUBMISSION.md.
+- [ ] Monitor credit usage and AWS costs. Disable speech and remove deployment grants when judging is over. No budget alarm was created. See docs/DEPLOY.md.

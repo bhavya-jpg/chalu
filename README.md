@@ -2,8 +2,11 @@
 
 Chalu is a Hindi preparation guide for Delhi construction workers and volunteers sharing a phone. A short check ends with an unofficial **हक़ पर्ची**. It gives a next action, distinguishes the issue date from the last renewal, and links to the Board. No membership, payment, assistance, application or entitlement is verified.
 
-**Release status · 20 December 2026**
-The touch journey and Simran voice journey work locally. The production web build completed a live Sarvam conversation with synthetic Hindi and Hinglish answers over local HTTPS. AWS SAM ran the evaluation Lambda in Docker. Mumbai AWS account checks succeeded, but resource creation returned AccessDenied. **No public production URL is available.**
+**[Open the live Chalu demo](https://main.d1manq7sst6xy7.amplifyapp.com)** · AWS Mumbai · 20 December 2026
+
+Choose **बटन से जवाब दें** to try the full assessment without a code. For speech, choose **बोलकर शुरू करें** and enter the team's private demo code at consent. Use fictional answers. The public site never needs your AWS or Sarvam credentials.
+
+The Amplify site uses a deployed API Gateway HTTP API and three Lambda functions. The six-group conversation with Simran passed over production HTTPS using synthetic Hindi and Hinglish answers. All 37 request IDs from that run matched successful Lambda logs. Physical phone and human speech testing remain outstanding.
 
 [Demo script](docs/DEMO.md) · [Measured results](docs/TEST_RESULTS.md) · [Deployment](docs/DEPLOY.md) · [AWS access](docs/AWS_ACCESS.md) · [Submission checklist](docs/SUBMISSION.md) · [AI and asset credits](CREDITS.md)
 
@@ -33,8 +36,8 @@ Playwright starts the dev servers if needed. Screenshots are saved under ignored
 
 ```mermaid
 flowchart TD
-  H["Amplify Hosting · planned"] --> UI["Browser · React, Hindi questions and Haq Card"]
-  UI -->|HTTPS| G["API Gateway HTTP API · planned"]
+  H["Amplify Hosting · Mumbai"] --> UI["Browser · React, Hindi questions and Haq Card"]
+  UI -->|HTTPS| G["API Gateway HTTP API · Mumbai"]
   UI -->|connection failure after load| R["Shared TypeScript rules in browser"]
   G -->|health and evaluate| E["Evaluate Lambda · deterministic rules"]
   G -->|recognize| I["Recognition Lambda · short PCM to WAV"]
@@ -47,7 +50,7 @@ flowchart TD
   E -->|next field or checklist| UI
 ```
 
-The diagram shows the deployment target. Local Vite serves the same frontend. The Node adapter and SAM can each run the HTTP handlers locally. The test record distinguishes what ran on each path.
+The diagram shows the deployed architecture. Local Vite serves the same frontend. The Node adapter and SAM can each run the HTTP handlers locally. The test record distinguishes what ran on each path.
 
 ## What runs where
 
@@ -80,7 +83,7 @@ API_BASE=http://127.0.0.1:3001/api npm run smoke:api
 API_PROXY=http://127.0.0.1:3001 npm run dev -w web
 ```
 
-The three `api/dist/*/index.js` outputs are self-contained CommonJS esbuild bundles for Node 22. SAM copies them as-is, so a missing package.json message during copying is expected. Run the builds again after changing backend code. The HTTP API handles OPTIONS, origin filtering and throttling. Evaluation has logging permissions only. Separate speech roles add only their respective Transcribe or Polly action. See [deployment and cleanup](docs/DEPLOY.md).
+The three `api/dist/*/index.js` outputs are self-contained CommonJS esbuild bundles for Node 22. SAM copies them as-is, so a missing package.json message during copying is expected. Run the builds again after changing backend code. The HTTP API handles OPTIONS, origin filtering and throttling. Evaluation has logging permissions only. The SAM template includes optional Transcribe and Polly permissions. The deployed Sarvam functions have only log-stream permissions for their own groups. See [deployment and cleanup](docs/DEPLOY.md).
 
 ## Sarvam voice · default
 
