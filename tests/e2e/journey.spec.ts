@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { chromium, test, expect, type Page } from "@playwright/test";
 const click = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true }).click();
 async function answer(p: Page, ...options: string[]) {
@@ -251,4 +251,64 @@ test("Sarvam is identified before recording, audio cancelled at reset", async ({
   release();
   await expect(p.locator(".hero")).toBeVisible();
   await expect(p.getByRole("status")).toBeEmpty();
+});
+
+test.describe("Chromium microphone permissions", () => {
+  for (const permission of ["denied", "granted"] as const) {
+    test(
+      permission + " with touch recovery on transport failure",
+      async ({ baseURL, ignoreHTTPSErrors }) => {
+        const args = ["--use-fake-device-for-media-stream"];
+        // Fake UI overrides denied permissions, even when the Permissions API says denied.
+        if (permission === "granted")
+          args.push("--use-fake-ui-for-media-stream");
+        const browser = await chromium.launch({ args });
+        try {
+          const context = await browser.newContext({
+            baseURL,
+            ignoreHTTPSErrors,
+            reducedMotion: "reduce",
+          });
+          const p = await context.newPage();
+          await context.grantPermissions(
+            permission === "granted" ? ["microphone"] : [],
+          );
+          await p.route("**/api/speak", (r) => r.abort());
+          let attempts = 0;
+          await p.route("**/api/recognize", (r) => {
+            attempts++;
+            return r.abort("internetdisconnected");
+          });
+          await enable(p);
+          expect(await p.evaluate(() => window.isSecureContext)).toBe(true);
+          expect(
+            await p.evaluate(
+              async () =>
+                (
+                  await navigator.permissions.query({
+                    name: "microphone" as PermissionName,
+                  })
+                ).state,
+            ),
+          ).toBe(permission);
+          await click(p, "बोलकर जवाब दें");
+          if (permission === "granted") {
+            const stop = p.getByRole("button", { name: /सुन रहा हूँ/ });
+            await stop.waitFor({ timeout: 4500 });
+            await p.waitForTimeout(800);
+            await stop.click();
+            await expect(p.getByRole("status")).toContainText("आवाज़ की सेवा");
+            expect(attempts).toBe(1);
+          } else {
+            await expect(p.getByRole("status")).toContainText("अनुमति");
+            expect(attempts).toBe(0);
+          }
+          await answer(p, ...path.slice(1));
+          await expect(p.locator(".reminder")).toContainText("रिन्यूअल");
+        } finally {
+          await browser.close();
+        }
+      },
+    );
+  }
 });

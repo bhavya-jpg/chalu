@@ -2,7 +2,10 @@
 
 Chalu is a Hindi preparation guide for Delhi construction workers and volunteers sharing a phone. A short check ends with an unofficial **हक़ पर्ची**. It gives a next action, distinguishes the issue date from the last renewal, and links to the Board. No membership, payment, assistance, application or entitlement is verified.
 
-**Verified on 19 December 2026** — local Node and AWS SAM local with Docker. Sarvam AI is the default Hindi voice provider. No Sarvam key was available and AWS credentials were invalid. Paid speech defaults off. The complete button journey works without credentials. A device with a local Hindi speech synthesis voice can read the Hindi text, labelled फ़ोन. Browser voice availability varies. No cloud deployment or public upload was made.
+**Release status · 20 December 2026**
+The touch journey and Simran voice journey work locally. The production web build completed a live Sarvam conversation with synthetic Hindi and Hinglish answers over local HTTPS. AWS SAM ran the evaluation Lambda in Docker. Mumbai AWS account checks succeeded, but resource creation returned AccessDenied. **No public production URL is available.**
+
+[Demo script](docs/DEMO.md) · [Measured results](docs/TEST_RESULTS.md) · [Deployment](docs/DEPLOY.md) · [AWS access](docs/AWS_ACCESS.md) · [Submission checklist](docs/SUBMISSION.md) · [AI and asset credits](CREDITS.md)
 
 ## Start here
 
@@ -25,6 +28,26 @@ npm run test:e2e
 ```
 
 Playwright starts the dev servers if needed. Screenshots are saved under ignored `captures/`. The clean install uses the checked-in npm peer resolution setting because npm 11.3 crashed on optional Vitest peers. The normal install command is `npm install`. The lockfile is committed. For a guided example see [the demo](docs/DEMO.md). See [test evidence](docs/TEST_RESULTS.md), [build status](BUILD_STATUS.md) and [credits](CREDITS.md).
+
+## Architecture
+
+```mermaid
+flowchart TD
+  H["Amplify Hosting · planned"] --> UI["Browser · React, Hindi questions and Haq Card"]
+  UI -->|HTTPS| G["API Gateway HTTP API · planned"]
+  UI -->|connection failure after load| R["Shared TypeScript rules in browser"]
+  G -->|health and evaluate| E["Evaluate Lambda · deterministic rules"]
+  G -->|recognize| I["Recognition Lambda · short PCM to WAV"]
+  G -->|speak| O["Speech Lambda · approved Hindi templates"]
+  I -->|hi-IN| S["Sarvam Saaras v4"]
+  S -->|transcript processed server-side| I
+  O --> T["Sarvam Bulbul v4 Flash · Simran"]
+  I -->|candidate or retry| UI
+  T -->|MP3 via speech handler| UI
+  E -->|next field or checklist| UI
+```
+
+The diagram shows the deployment target. Local Vite serves the same frontend. The Node adapter and SAM can each run the HTTP handlers locally. The test record distinguishes what ran on each path.
 
 ## What runs where
 
@@ -63,12 +86,18 @@ The three `api/dist/*/index.js` outputs are self-contained CommonJS esbuild bund
 
 Use the ignored root `.env` (copy `.env.example` if absent). The API loads it on startup. Keep `VOICE_PROVIDER=sarvam`. Configure `SARVAM_API_KEY` privately on the backend. Never put the key in a VITE variable, browser, chat, Git or recording. Sarvam usage may incur charges. Review terms, handling and spend first.
 
-- Run `npm run preview:voice` for three paid readings of the same fixed Hindi sample with no microphone or personal information. The three MP3s are under ignored `captures/`. Select `SARVAM_SPEAKER=simran_hi_conversation` (default), `aparna_hi_customer` or `aditya_hi_conversational` after listening. All use Bulbul v4 Flash, Hindi, pace 0.97 and 24 kHz. The same words make speaker comparisons easier.
+- Run `npm run preview:voice` for three paid readings of the same fixed Hindi sample with no microphone or personal information. The three MP3s are under ignored `captures/`. Select `SARVAM_SPEAKER=simran_hi_conversation` (default), `aparna_hi_customer` or `aditya_hi_conversational` after listening. All use Bulbul v4 Flash, Hindi, pace 1.0 and 24 kHz. The original audition used pace 0.97. The same words make speaker comparisons easier.
 - Use `npm run smoke:voice -- /private/path/answer.pcm` with a consenting adult's short answer. The format is described below. This invokes the selected provider's actual handlers and checks that audio and a supported choice come back. A passing mock test cannot establish how a voice sounds.
-- Set `VOICE_ENABLED=true` in the root `.env` and restart `npm run dev` for local voice. After consent each question plays automatically. Tap the mic to answer. The next recording always requires another tap. Choose touch at any point. A local Hindi system voice, when available, is explicitly labelled फ़ोन and requires a manual listen action. Clear the session with नई जाँच.
+- Start with `VOICE_ENABLED=true npm run dev` for this session only. Use loopback only and keep the backend private. After consent each question plays automatically. Tap the mic to answer. The next recording always requires another tap. Choose touch at any point. A local Hindi system voice, when available, is explicitly labelled फ़ोन and requires a manual listen action. Clear the session with नई जाँच.
 - Missing keys, a rejected demo code, unsupported speech, timeout or provider failure leave touch available. A missing key makes the Sarvam capability unavailable even when VOICE_ENABLED is true. Disable voice again after use.
 
-Provider contracts — [Saaras speech recognition](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api), [Bulbul synthesis](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api), [Hindi voice guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices). No Sarvam calls were made during verification.
+Provider contracts — [Saaras speech recognition](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api), [Bulbul synthesis](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api), [Hindi voice guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices). Live recognition and playback measurements are in [the test record](docs/TEST_RESULTS.md).
+
+## Privacy and limits
+
+Only the six assessment groups and their conditional answers are used to generate the checklist. Answers are held in page memory. On a shared device, select **नई जाँच** before handing over the phone. The application does not persist sessions. Reset cannot recall requests already sent, erase a provider’s records or clear screenshots and browser history. Do not record or upload private examples.
+
+The microphone starts on a tap and collects up to five seconds. With voice enabled, the speech provider processes the short clip or generated question, confirmation and checklist text. A warm server can reuse audio for fixed public questions only. There is no free-form advice or worker lookup. The phrase parser can miss accents, background noise, negation or unusual dates. Confirm the suggested answer, change it or switch to touch. A working connection is required for Sarvam. Physical handset testing and field validation are pending.
 
 ## Optional AWS voice test
 
@@ -89,7 +118,6 @@ If access fails, check the temporary profile session, permissions, service avail
 
 ## Scope and sources
 
-The [Board's registration page](https://bocw.delhi.gov.in/bocw/registration), [renewal guidance](https://bocw.delhi.gov.in/bocw/renewal-membership), [document procedure](https://bocw.delhi.gov.in/bocw/procedure-registration-and-renewal-membership), [district contacts](https://bocw.delhi.gov.in/bocw/contact-us) and [Social Security Code §§106–107](https://www.indiacode.nic.in/indiacode/bitstream/123456789/16823/1/aA2020-36.pdf#page=67) inform the 19 December 2026 snapshot. The basic first-registration check uses ages 18–59 and 90 days in the preceding 12 months. Special circumstances and prior membership need Board review. A calendar year alone cannot establish renewal.
+The [Board's registration page](https://bocw.delhi.gov.in/bocw/registration), [renewal guidance](https://bocw.delhi.gov.in/bocw/renewal-membership), [document procedure](https://bocw.delhi.gov.in/bocw/procedure-registration-and-renewal-membership), [district contacts](https://bocw.delhi.gov.in/bocw/contact-us) and [Social Security Code §§106–107](https://www.labour.gov.in/static/uploads/2025/07/b0620548445580767b5c0d18c95c26f7.pdf#page=66) inform the snapshot reviewed on 20 December 2026. The basic first-registration check uses ages 18–59 and 90 days in the preceding 12 months. Special circumstances and prior membership need Board review. A calendar year alone cannot establish renewal.
 
 The winter panel covers the dated [Delhi order](https://delhi.gov.in/sites/default/files/centralized-cos/scan_0019_compressed.pdf#page=9) and [dated context](https://www.businesstoday.in/latest/trends/photo/delhis-42-day-construction-freeze-what-stops-whats-exempt-and-what-a-daily-wage-worker-loses-572662-2026-12-11). Its 42 days are calendar dates, never presumed missed work. Recheck the scanned order, exceptions, superseding directions and Board links before public release. The source registry is in `api/src/shared/sources.ts`. Update dates only on review and bump the rule version across both builds.
-

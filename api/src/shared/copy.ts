@@ -88,16 +88,14 @@ const spoken: Record<Exclude<Field, Proof> | "intro", string> = {
     privacy,
   delhi:
     "क्या आपने दिल्ली में निर्माण का काम किया है? आप हाँ, नहीं, या पता नहीं कह सकते हैं।",
-  ageBand:
-    "आपकी उम्र कितनी है? अठारह से कम, अठारह से उनसठ के बीच, या साठ साल या उससे ज़्यादा? पक्का नहीं है तो कोई बात नहीं।",
+  ageBand: "आपकी उम्र अठारह से कम है, अठारह से उनसठ के बीच है, या साठ या उससे ज़्यादा?",
   workRoute:
-    "आप ठेकेदार या कंपनी के साथ काम करते हैं, मज़दूर चौक से काम लेते हैं, या किसी और तरह से? अगर पक्का नहीं है, तो पता नहीं कह सकते हैं।",
-  days90:
-    "पिछले बारह महीनों में, क्या आपने कम से कम नब्बे दिन निर्माण का काम किया है? हाँ, नहीं, या पता नहीं?",
+    "आप ठेकेदार या कंपनी के साथ काम करते हैं, मज़दूर चौक से काम लेते हैं, या किसी और तरह से?",
+  days90: "पिछले बारह महीनों में आपने कम से कम नब्बे दिन निर्माण का काम किया है?",
   cardEver:
     "क्या आपका दिल्ली निर्माण श्रमिक बोर्ड का कार्ड कभी बना है? हाँ, नहीं, या याद नहीं?",
   lastAction:
-    "कार्ड बनने के बाद कभी रिन्यू कराया था? आख़िरी बार कार्ड बने या रिन्यू हुए एक साल से कम हुआ है, या एक साल या ज़्यादा? याद नहीं है तो बता दीजिए।",
+    "कार्ड बनने के बाद रिन्यू हुआ था? आख़िरी बार से एक साल से कम हुआ है, या एक साल या ज़्यादा? याद नहीं तो बता दें।",
 };
 const naturalNumbers = (s: string) =>
   s
@@ -109,9 +107,7 @@ const naturalNumbers = (s: string) =>
 export function prompt(s: Speech, card?: Card) {
   if (s.kind === "question") {
     if (s.field !== "intro" && isProof(s.field))
-      return (
-        questions[s.field].title + " आप कह सकते हैं, मेरे पास है, नहीं है, या पता नहीं।"
-      );
+      return questions[s.field].title + " मेरे पास है, नहीं है, या पता नहीं?";
     return spoken[s.field];
   }
   if (s.kind === "confirmation") {
@@ -124,13 +120,15 @@ export function prompt(s: Speech, card?: Card) {
     );
   }
   if (!card) throw Error("Incomplete");
-  const docs = card.documents.map((d) =>
-    d.state === "yes"
-      ? labels[d.key] + " आपके पास है।"
-      : d.state === "no"
-        ? labels[d.key] + " जुटाना है।"
-        : "देख लीजिए कि " + labels[d.key] + " आपके पास है या नहीं।",
-  );
+  const docs = card.documents
+    .filter((d) => !card.nextActionHi.includes(labels[d.key]))
+    .map((d) =>
+      d.state === "yes"
+        ? labels[d.key] + " आपके पास है।"
+        : d.state === "no"
+          ? labels[d.key] + " जुटाना है।"
+          : "देख लीजिए कि " + labels[d.key] + " आपके पास है या नहीं।",
+    );
   return naturalNumbers(
     [
       card.nextActionHi,

@@ -19,6 +19,8 @@ const request = z.discriminatedUnion("kind", [
   }),
   z.strictObject({ kind: z.literal("result"), answers: schema }),
 ]);
+// Only fixed, public questions can be reused. No answer, correction or result is retained.
+const questions = new Map<string, Awaited<ReturnType<typeof sarvamSpeak>>>();
 export const handler = endpoint("speak", async (input) => {
   const speak = selectedProvider() === "sarvam" ? sarvamSpeak : pollySpeak;
   const s = request.parse(input);
@@ -26,7 +28,15 @@ export const handler = endpoint("speak", async (input) => {
     if (!allowed(s.field, s.value)) throw new Failure(400);
     return speak(prompt({ ...s, value: s.value }));
   }
-  if (s.kind === "question") return speak(prompt(s));
+  if (s.kind === "question") {
+    if (selectedProvider() !== "sarvam") return speak(prompt(s));
+    const key = (process.env.SARVAM_SPEAKER ?? "default") + "/" + s.field;
+    const cached = questions.get(key);
+    if (cached) return cached;
+    const audio = await speak(prompt(s));
+    questions.set(key, audio);
+    return audio;
+  }
   const card = evaluate(s.answers, istDate(new Date()));
   if ("kind" in card) throw new Failure(400);
   return speak(prompt(s, card));

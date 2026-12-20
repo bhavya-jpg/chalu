@@ -90,6 +90,8 @@ it("uses the Hindi conversational persona and allowlisted spoken prompts", async
   expect(JSON.parse(String(init?.body))).toMatchObject({
     model: "bulbul:v4-flash",
     speaker: "simran_hi_conversation",
+    pace: 1,
+    speech_sample_rate: 24000,
     language_code: "hi-IN",
     output_audio_codec: "mp3",
     text: expect.stringContaining("नब्बे"),
@@ -120,4 +122,14 @@ it("speaks a short checklist with no raw UI separators or double stops", () => {
   expect(text).toContain("हम बोर्ड का रिकॉर्ड नहीं देख सकते।");
   expect(text).not.toMatch(/।।|[0-9]/);
   expect(prompt({ kind: "question", field: "work" })).not.toMatch(/[/·]/);
+});
+
+it("reuses fixed questions but never caches answer confirmations", async () => {
+  provider.mockImplementation(async () => Response.json({ audios: ["SUQz"] }));
+  const question = { kind: "question", field: "address" };
+  const confirmation = { kind: "confirmation", field: "address", value: "yes" };
+  for (const speech of [question, question, confirmation, confirmation]) {
+    expect((await speak(event("speak", speech))).statusCode).toBe(200);
+  }
+  expect(provider).toHaveBeenCalledTimes(3);
 });

@@ -48,6 +48,7 @@ Resources:
         AllowMethods: [GET, POST, OPTIONS]
         AllowHeaders: [Content-Type, X-Demo-Code, X-Voice-Provider]
         ExposeHeaders: [X-Request-Id]
+      # Use the account shared concurrency pool. Limit API traffic at the edge.
       DefaultRouteSettings:
         ThrottlingBurstLimit: 10
         ThrottlingRateLimit: 5
@@ -62,7 +63,6 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: api/dist/evaluate/
-      ReservedConcurrentExecutions: 5
       Timeout: 5
       MemorySize: 256
       Environment:
@@ -91,12 +91,14 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: api/dist/recognize/
-      ReservedConcurrentExecutions: 2
       Policies:
         - Statement:
             - Effect: Allow
               Action: transcribe:StartStreamTranscription
               Resource: '*'
+              Condition:
+                StringEquals:
+                  aws:RequestedRegion: !Ref AWS::Region
       Environment:
         Variables:
           SARVAM_API_KEY: !If [UseSarvam, !Ref SarvamApiKey, !Ref AWS::NoValue]
@@ -117,7 +119,6 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: api/dist/speak/
-      ReservedConcurrentExecutions: 2
       Policies:
         - Statement:
             - Effect: Allow

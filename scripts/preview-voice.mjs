@@ -16,12 +16,19 @@ const text =
 for (const speaker of speakers) {
   process.env.SARVAM_SPEAKER = speaker;
   try {
+    const start = performance.now();
     const result = await sarvamSpeak(text);
     const file = "captures/" + speaker + ".mp3";
     await writeFile(file, Buffer.from(result.audioBase64, "base64"));
-    console.log(file);
-  } catch {
-    console.error("Preview unavailable for", speaker);
+    console.log(
+      file,
+      text.length,
+      "characters",
+      Math.round(performance.now() - start),
+      "ms",
+    );
+  } catch (e) {
+    console.error("Preview unavailable for", speaker, e.status ?? e.name);
     process.exitCode = 1;
     break;
   }

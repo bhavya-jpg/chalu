@@ -1,30 +1,19 @@
-# Walkthrough and caption guide
+# Demo script · 2 minutes 21 seconds
 
-The fictional example is never prefilled. Begin at the landing page. The local recording uses touch and English captions. It does not simulate a cloud response. The 2:43.6 local review was recorded with AWS speech off before Sarvam became the default. The current app labels Sarvam AI when configured. Re-record for a voice demonstration. Use this for a team review, then add real speech footage if authorized and available.
+**Local review file** `captures/chalu-voice.mp4` with [English captions](VOICE_DEMO.srt). Keep one set of captions on screen. The recording uses fictional synthetic answers and real Sarvam recognition and Simran audio. Playwright captured the browser. The actual response MP3s and synthetic inputs were mixed into the silent screen capture at their observed playback and recording times. The demo mutes two prompts partway through to show touch controls. The evaluation endpoint went to SAM in Docker, while the other routes went to local Node. There is no production deployment claim.
 
-1. Open the winter context and distinguish the dated 42-day window from individual missed work. Show the no-ID guidance.
-2. Select **बटन से जवाब दें**. Choose **हाँ**, **18 से 59**, **ठेकेदार या कंपनी के साथ**, **हाँ**, **हाँ**. The illustrative worker remembers a card issued in 2023. Ask whether it was renewed afterward. Only after confirming no more recent action choose **एक साल या ज़्यादा**.
-3. Select **मेरे पास है**, **मेरे पास है**, **पता नहीं** for age, address and work. The result should read **रिन्यूअल की तारीख जाँचें**. The record is unavailable to Chalu.
-4. Tap **काम का प्रमाण** and choose **नहीं है**. Show **जुटाना है**, the contractor action and Board alternative, the unchanged reminder and the two unchanged rows. Tap **वापस करें** to undo.
-5. Open **यह क्यों बताया?** and show the Board links and disclaimer. Tap **नई जाँच**. Show the matching sanitized SAM HTTP evidence, labelled AWS SAM local.
-6. Once real speech works, use a consenting adult's voice. Start with **बोलकर शुरू करें**, read the consent, keep the access code outside the recording, and tap the mic for each response. Try “2023 में बना था” on recency, clarify the subsequent renewal, then “ठेकेदार का सर्टिफिकेट नहीं है” on the work row. Show the interpreted meaning before **सही है**. Play the result on the actual speaker. Use captions matching the recorded actions and disclose any wait edits.
-
-## Reproduce the captioned local review
-
-Build first, then run the SAM HTTP API on 3001 as in the README. With Playwright Chromium, FFmpeg and ffprobe installed, run `node scripts/record-demo.mjs`. It uses the production web build on temporary port 4173, requires mode sam with speech off, and captures the two evaluation response IDs in a review overlay. It saves a muted MP4 under ignored captures/ with English captions in the picture, and writes [the matching English subtitle file](DEMO.srt). No private data or team access code should be on screen. Keep only one set of captions in the final edit.
-
-## English caption outline for the team voice cut
-
-| Time | Caption |
+| Time | What to show and say |
 | --- | --- |
-| 0:00–0:15 | When construction pauses in Delhi’s winter, a worker may still need to prepare for a welfare-board visit. What if he remembers 2023 but cannot remember his last renewal? |
-| 0:15–0:30 | This example is fictional. Chalu asks for no ID, bank details or uploads. |
-| 0:30–0:55 | He worked in Delhi, is 18–59, works with a contractor and reports at least 90 days of construction work. |
-| 0:55–1:15 | The issue year alone cannot establish renewal. He confirms it has been at least a year. |
-| 1:15–1:45 | He lacks the work certificate. Ask the contractor and check alternatives with the Board. His renewal reminder is unchanged. |
-| 1:45–2:05 | Undo the correction, open the official sources and reset for the next worker. |
-| 2:05–2:30 | Show the actual request ID and execution mode. Name live services only when verified. |
-| 2:30–2:45 | Chalu guides preparation. It cannot verify membership, payment or assistance. |
+| 0:00–0:11 | “A Delhi construction worker remembers getting a labour card in 2023. When did he last renew it?” Show the winter context and the no-ID notice. Explain that the 42 calendar dates cannot establish lost wages. |
+| 0:11–0:24 | Choose **बोलकर शुरू करें**. Explain that the fictional answers are synthetic. Show consent, then let Simran ask about construction work in Delhi. Keep any demo code outside the recording. |
+| 0:24–0:35 | Tap the microphone and answer “हाँ, मैंने दिल्ली में काम किया है।” Show the interpreted choice and **सही है**. Demonstrate mute. |
+| 0:35–0:51 | Use touch for **18 से 59**, **ठेकेदार या कंपनी के साथ**, 90 days **हाँ**, prior membership **हाँ**. Explain that the route determines whom to ask for proof. |
+| 0:51–1:02 | Say “दो हज़ार तेईस में बना था।” Show the follow-up. The issue year cannot establish renewal. The fictional worker confirms **एक साल या ज़्यादा**. |
+| 1:02–1:19 | Select **मेरे पास है** for age and address, then **पता नहीं** for work. Show **रिन्यूअल की तारीख जाँचें**. Explain that Chalu cannot access Board records. |
+| 1:19–1:52 | Unmute and tap **काम का प्रमाण**. Say “ठेकेदार का सर्टिफिकेट नहीं है।” Wait for Simran’s read-back. Confirm. Show the changed action, two unchanged proofs and unchanged renewal reminder. |
+| 1:52–2:07 | Tap **वापस करें**, open **यह क्यों बताया?** and show the Board links and disclaimer. Tap **नई जाँच** for a shared phone. |
+| 2:07–2:21 | Show the two real request IDs and the actual execution mode. “AWS SAM ran the evaluation Lambda locally in Docker. Sarvam handled Hindi speech. The worker leaves with a checklist and a next step.” |
 
-Check the final runtime, legibility, sound and subtitle timing. Keep the final cut below three minutes.
+If a cloud deployment becomes available, re-record the evidence with fresh API responses and matching Lambda log entries. Keep request bodies, identifiers, account details and secrets off screen. For a human recording obtain consent and use fictional answers. Check audio, subtitles, duration and signed-out visibility before submission.
 
+The older `captures/chalu-review.mp4` and [DEMO.srt](DEMO.srt) show a silent touch-only walkthrough. Reproduce that earlier format with a built site, SAM on port 3001, Playwright Chromium, FFmpeg and `node scripts/record-demo.mjs`. That script does not generate the new voice recording.

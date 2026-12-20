@@ -1,15 +1,52 @@
-# Team deployment runbook
+# Chalu release runbook
 
-The local demo requires no cloud stack. No resources were deployed. Publishing, account selection and spending decisions remain with the team.
+The deployment target is ap-south-1. The team’s SSO session authenticated. Resource creation was denied. See [project permissions](AWS_ACCESS.md) and [the evidence](TEST_RESULTS.md). Use the team account and project roles only. Choose either SAM or direct ZIP deployment to avoid duplicate resources.
 
-For speech, VoiceProvider defaults to sarvam. Leave VoiceEnabled false for the initial stack. For authorized Sarvam operation, use a private deployment secret workflow for the NoEcho SarvamApiKey parameter and a separate DemoCode. Only the two speech functions receive SarvamApiKey. The evaluation handler receives a boolean configuration flag. Select SarvamSpeaker explicitly if changing from simran_hi_conversation. Verify outbound HTTPS to api.sarvam.ai, provider billing, data handling and Hindi playback separately. Remove the provider key when disabling paid endpoints. The AWS option uses VoiceProvider=aws with no Sarvam key. Both choices require an exact frontend origin, credentials for the chosen service and a tested demo code. No automatic failover sends a recording to another provider.
+## Preflight
 
-1. Confirm account ownership, region, intended review window, spend controls, quota for nine reserved concurrent executions and permission to use AWS. Check temporary identity privately. Revisit the [Transcribe languages](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html), [stream pacing](https://docs.aws.amazon.com/transcribe/latest/dg/streaming.html), [Polly voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) and [neural regions](https://docs.aws.amazon.com/polly/latest/dg/neural-voices.html). Review provider data handling. Keep Mumbai unless that review authorizes a change.
-2. Run the full local checks in README. Pick a team-owned demo stack name and exact Amplify origin with HTTPS and no trailing slash. Use `samconfig.example.toml` only as a reference. Avoid saving parameter overrides containing secrets.
-3. With explicit authorization, in the intended account run `sam deploy --guided --region ap-south-1`. Set FrontendOrigin to the exact origin and keep VoiceEnabled false initially. Set no demo code for this first pass. Review the change set, IAM permissions and resource creation. Use the returned ApiBase ending in /api once.
-4. Deploy the frontend separately through Amplify Hosting with the repository root as build root, Node 22.12+, `npm ci`, `npm run build -w web` and `web/dist`. See amplify.yml. Set VITE_API_BASE to ApiBase at build time. This is a single path app. If adding routes, configure an SPA fallback excluding static assets and API paths. Reconcile FrontendOrigin through the stack and retest CORS from the actual HTTPS site. No fixtures or demo codes belong in the public build.
-5. Keep public access touch-only by default. To test cloud speech, first verify the real smoke command and a consenting adult's phone session. Provision a high-entropy temporary DemoCode of 16–80 URL-safe characters via a private deployment secret mechanism. Use the NoEcho parameter with an approved private CloudFormation workflow. Avoid command-line secrets, source control, logs, saved SAM config and videos. The value is present in the two speech functions' environment, so protect Lambda configuration read access. Set VoiceEnabled true for the shortest needed interval. The app requests a masked code at consent, sends it as X-Demo-Code for speech, and clears it at reset. An absent code disables cloud speech. The local Node exception must never be internet-facing.
-6. The SAM HTTP API limits each paid route to one request per second with burst two. Each paid function reserves two concurrent executions and has a 20-second timeout. Payload limits, a maximum five-second clip, allowed templates, code validation and single-attempt SDK calls reduce abuse. CORS is no authorization mechanism. Throttles and budget alerts cannot guarantee a spending cap. Set budget alerts and operational alarms in the approved account, monitor usage, and assign an operator to disable the flag promptly. Use stronger access controls before any wider rollout.
-7. Test health and evaluation with `API_BASE=https://your-api-host/api npm run smoke:api`, then use the real site on a phone. Check read-back, denial, clips, blocked autoplay, correction, stale response cancellation, reset, and short sanitized request IDs. Log retention is three days. Do not enable payload logging. Remove the code and disable voice when the demo ends.
-8. Preserve judging access until the team agrees to teardown. Confirm the owning account and exact resource names again. For a team stack named chalu-demo only, run `sam delete --stack-name chalu-demo --region ap-south-1` and inspect the prompts. Remove only the corresponding team-owned Amplify branch/app, demo secrets, residual versioned deployment objects and logs after review. Preserve shared artifact buckets and unrelated stacks. Verify remaining charges. No automated deletion is configured.
+Use a temporary AWS profile and confirm that the intended account is active locally. Renew SSO only if the session expired. Never send a password, session token or secret in chat.
 
+```sh
+export AWS_PROFILE=chalu AWS_REGION=ap-south-1 AWS_DEFAULT_REGION=ap-south-1
+aws sts get-caller-identity --query 'length(Account)' --output text
+aws lambda get-account-settings --query 'AccountLimit.[ConcurrentExecutions,UnreservedConcurrentExecutions]'
+npm ci
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+sam validate --lint
+sam build
+node --env-file-if-exists=.env scripts/package-release.mjs
+```
+
+The three deployable Lambda ZIPs are in ignored `captures/release/zip`. The offline `web-local.zip` targets /api and cannot communicate with an independent HTTP API on Amplify. The final frontend build needs the deployed API base.
+
+## Backend and hosting
+
+1. Create the team’s chalu-winter static Amplify app with main branch in Mumbai or select the team-provided project. Record its exact HTTPS origin without a trailing slash. Use [manual deployment](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html) for an unpublished repository.
+2. **Direct route** with the project permissions in AWS_ACCESS.md. Create three dedicated roles and three log groups with three-day retention. Upload evaluate.zip, recognize.zip and speak.zip to their corresponding chalu-winter functions. Each ZIP has index.js at the root. Use nodejs22.x arm64, index.handler, no reserved or provisioned concurrency, 256 MB and 5 seconds for evaluate, 512 MB and 20 seconds for speech. The Sarvam path needs only its own log stream permissions and outbound HTTPS.
+3. Set VOICE_PROVIDER=sarvam and VOICE_ENABLED=false on all three initially. Create the team's HTTP API with the auto-deploy default stage. Use payload format 2.0 Lambda proxy integrations. Route GET /api/health and POST /api/evaluate to evaluate, POST /api/recognize to recognize and POST /api/speak to speak. Grant apigateway.amazonaws.com InvokeFunction only from the exact API, stage, method and route for each function. Restrict CORS to the recorded Amplify origin. Allow GET, POST and OPTIONS, Content-Type, X-Demo-Code and X-Voice-Provider. Expose X-Request-Id. Match template.yaml route settings.
+4. **SAM alternative** when stack and private artifact bucket permissions are available. In place of steps 2–3, use `sam deploy --guided --region ap-south-1` with the exact FrontendOrigin, voice disabled and no secrets. Inspect the change set and named resources. Do not save secrets in SAM configuration. Keep ApiBase ending in /api once.
+5. For either path, build with the real public API URL. Only this URL goes into the frontend. Upload the contents of amplify.zip with index.html at the root and verify the deployment job succeeded. The Git-based alternative uses amplify.yml, the repository root and the same public build variable.
+
+```sh
+export VITE_API_BASE="https://${API_ID}.execute-api.ap-south-1.amazonaws.com/api"
+npm run build -w web
+node --env-file-if-exists=.env scripts/package-release.mjs
+API_BASE="$VITE_API_BASE" npm run smoke:api
+TEST_ORIGIN="$AMPLIFY_ORIGIN" npm run test:e2e
+```
+
+## Voice activation and security
+
+- Use the approved private deployment workflow for SARVAM_API_KEY and a random, temporary DEMO_CODE of 16–80 URL-safe characters. Only the recognition and speech Lambdas receive these two values. Set SARVAM_SPEAKER=simran_hi_conversation on speak. The evaluator receives SARVAM_CONFIGURED=true and DEMO_CONFIGURED=true only. Set VOICE_ENABLED=true on speech first, then evaluate. The SAM equivalent uses NoEcho SarvamApiKey and DemoCode parameters, VoiceProvider=sarvam, SarvamSpeaker and VoiceEnabled. Keep secrets out of command arguments, shell history, frontend variables, recordings, logs and Git. Limit permission to read or modify [Lambda environment settings](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html). Consider Secrets Manager before wider use.
+- Check the code input appears at consent and test a missing and invalid code. Neither should reach Sarvam. Confirm a valid code with a fictional answer and a consenting tester. A local Node server has a loopback-only development exception. Never expose or tunnel it.
+- From the real Amplify origin verify the CORS preflight, GET health mode lambda and two POST evaluate responses. Match short request IDs to CloudWatch records. Confirm a different origin receives no allow-origin grant. Repeat the six groups, correction, undo, reset and audio tests on desktop and a physical phone. Record only redacted evidence. Test cases with intercepted provider calls cannot substitute for this check.
+
+## Cost controls and cleanup
+
+The shared limit measured 10 in Mumbai. Avoid reserving concurrency. The [Lambda requirement](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html) would leave too few unreserved slots. Configure the default stage for 5 requests/s with burst 10 and each speech route for 1 request/s with burst 2. [API Gateway throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html) is best effort. Five-second input, a ten-second Sarvam timeout, allowlisted prompts and a private code reduce usage. CORS does not authenticate callers. No public budget cap has been provisioned.
+
+Monitor AWS and provider balances during judging. Keep to the approved testing budget, use existing Sarvam credits only, and stop before any paid top-up. Disable the speech functions first at the end of the review window. Remove both secrets, clear configuration flags and invalidate the demo code. Confirm that voice is unavailable and touch still works. After the team approves teardown, remove only this project's stack or direct API, functions, roles, logs and Amplify app. Check residual artifact versions and expenses. Preserve shared resources.

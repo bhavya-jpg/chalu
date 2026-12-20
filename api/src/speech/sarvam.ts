@@ -81,7 +81,7 @@ export async function sarvamSpeak(text: string) {
   const payload = JSON.stringify({
     model: "bulbul:v4-flash",
     speaker,
-    pace: 0.97,
+    pace: 1.0,
     speech_sample_rate: 24000,
     language_code: "hi-IN",
     output_audio_codec: "mp3",

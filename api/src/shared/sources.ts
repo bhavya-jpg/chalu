@@ -3,7 +3,7 @@ const ref = (labelHi: string, url: string, claim: string) => ({
   labelHi,
   url,
   claim,
-  checkedOn: "2026-12-19",
+  checkedOn: "2026-12-20",
 });
 export const sources = {
   REG: ref(
@@ -28,7 +28,7 @@ export const sources = {
   ),
   CODE106: ref(
     "सामाजिक सुरक्षा संहिता • धारा 106–107",
-    "https://www.indiacode.nic.in/indiacode/bitstream/123456789/16823/1/aA2020-36.pdf#page=67",
+    "https://www.labour.gov.in/static/uploads/2025/07/b0620548445580767b5c0d18c95c26f7.pdf#page=66",
     "पहले पंजीकरण के लिए 18 से 59 वर्ष और पिछले 12 महीनों में कम से कम 90 दिन",
   ),
   WINTER: {

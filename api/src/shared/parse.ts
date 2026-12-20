@@ -2,6 +2,20 @@ import { display } from "./copy";
 import type { Candidate, Field, Value } from "./types";
 const words: Record<string, string> = {
   सत्रह: "17",
+  पैंतीस: "35",
+  पैंतालीस: "45",
+  चालीस: "40",
+  तीस: "30",
+  पचास: "50",
+  तीन: "3",
+  चार: "4",
+  पाँच: "5",
+  आठ: "8",
+  नौ: "9",
+  दस: "10",
+  one: "1",
+  ek: "1",
+  six: "6",
   अठारह: "18",
   उनसठ: "59",
   साठ: "60",
@@ -30,6 +44,10 @@ export function parseAnswer(field: Field, raw: string): Candidate {
     .split(" ")
     .map((w) => (Object.hasOwn(words, w) ? words[w] : w))
     .join(" ");
+  t = t
+    .replace(/\bsaal\b/g, "साल")
+    .replace(/\bse kam\b/g, "से कम")
+    .replace(/\bmahine\b/g, "महीने");
   const nums = (t.match(/\d+/g) ?? []).map(Number);
   if (
     !t ||
@@ -44,9 +62,10 @@ export function parseAnswer(field: Field, raw: string): Candidate {
       ? { kind: "choice", value, displayHi, requiresConfirmation: true }
       : retry;
   };
-  const no = /नही|(?:^| )ना$|\b(no|nahi+n?|nahin|nah|nhi)\b/.test(t);
+  const no = /नही|नहिं|(?:^| )ना$|\b(no|nahi+n?|nahin|nah|nhi)\b/.test(t);
   const yes = /(?:^| )(हाँ|हां)(?: |$)|\b(ha+n?|yes|haan|han)\b/.test(t);
   if (no && yes) return retry;
+  if (/शायद|लगता है|maybe|probably|पता नहीं पर|या तो/.test(t)) return retry;
   if (field !== "ageBand" && /उम्र|आयु/.test(t) && field !== "age") return retry;
   if (field !== "address" && /पते|पता का|address/.test(t)) return retry;
   if (field !== "work" && /काम का प्रमाण|ठेकेदार का सर्टिफिकेट/.test(t))
@@ -64,6 +83,14 @@ export function parseAnswer(field: Field, raw: string): Candidate {
     )
   )
     return candidate("unsure");
+  // A spoken issue year alone cannot establish recency. Never parse the
+  // leading "दो" in "दो हज़ार ..." as a two-year interval or an age.
+  if (/(?:^| )2 हज़?ार(?: |$)/u.test(t)) {
+    if (field === "lastAction") return { kind: "renewalFollowup" };
+    if (field === "cardEver" && !no && /बना|कार्ड|card|issue/.test(t))
+      return candidate("yes");
+    return retry;
+  }
   const n = nums[0];
   if (field === "lastAction" || field === "cardEver") {
     const year = nums.find((x) => x >= 1900 && x < 2100);
@@ -118,7 +145,10 @@ export function parseAnswer(field: Field, raw: string): Candidate {
   if (nums.length || /महीन|month|साल/.test(t)) return retry;
   if (field === "workRoute") {
     if (no) return retry;
-    const employer = /ठेके|कंपनी|company|contractor|thekedar/.test(t),
+    const employer =
+        /ठेके|कंपनी|कम्पनी|कॉन्ट्रैक्टर|कांट्रेक्टर|कॉन्ट्रेक्टर|company|contractor|thekedar/.test(
+          t,
+        ),
       chowk = /चौक|chowk/.test(t);
     if (employer && chowk) return retry;
     return employer
@@ -137,11 +167,15 @@ export function parseAnswer(field: Field, raw: string): Candidate {
   if (field === "cardEver" && renewalOnly(t)) return retry;
   if (no && /नहीं है.*पास है|पास है.*नहीं है/.test(t)) return retry;
   if (no) return candidate("no");
+  if (field === "cardEver" && /कार्ड (बना|बन गया)|बना था|बना हुआ है/.test(t))
+    return candidate("yes");
+  if (field === "delhi" && /दिल्ली में .*काम किया/.test(t))
+    return candidate("yes");
   if (
     yes ||
     /^(जी|है|किया है|बना है)$/.test(t) ||
     (["age", "address", "work"].includes(field) &&
-      /पास है|प्रमाण है|सर्टिफिकेट है/.test(t))
+      /पास है|प्रमाण है|सर्टिफिकेट है|प्रूफ है|proof है|मेरे पास .+ है/.test(t))
   )
     return candidate("yes");
   return retry;

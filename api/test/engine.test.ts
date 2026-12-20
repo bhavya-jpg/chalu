@@ -114,6 +114,13 @@ const phrases: [Field, string, string][] = [
   ["delhi", "हाँ नहीं", "retry"],
   ["days90", "९० ८९", "retry"],
   ["work", "1234567890", "retry"],
+  ["workRoute", "कॉन्ट्रैक्टर के साथ", "employer"],
+  ["ageBand", "पैंतीस साल", "18to59"],
+  ["lastAction", "ek saal se kam", "underYear"],
+  ["work", "शायद है", "retry"],
+  ["work", "मेरे पास work proof है", "yes"],
+  ["cardEver", "कार्ड बना था", "yes"],
+  ["work", "contractor का certificate नहीं है", "no"],
 ];
 it.each(phrases)("A12 %s %s", (f, t, v) => {
   const result = parse(f, t);
@@ -142,4 +149,16 @@ it("supports uncertainty without inferring status from a document", () => {
   expect(
     parse("lastAction", "2023 में बना था छह महीने पहले रिन्यू हुआ"),
   ).toMatchObject({ value: "underYear" });
+});
+
+it("clarifies spoken Hindi issue years without inferring elapsed years", () => {
+  for (const year of ["दो हज़ार तेईस", "दो हजार चौबीस", "२ हज़ार पच्चीस"]) {
+    expect(parse("lastAction", year + " में बना था").kind).toBe(
+      "renewalFollowup",
+    );
+    expect(parse("cardEver", year + " में बना था")).toMatchObject({
+      value: "yes",
+    });
+    expect(parse("ageBand", year).kind).toBe("retry");
+  }
 });

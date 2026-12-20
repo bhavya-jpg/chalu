@@ -40,9 +40,10 @@ const server = createServer(async (req, res) => {
   });
   res.writeHead(result.statusCode, result.headers).end(result.body);
 });
-server.listen(8787, "127.0.0.1", () =>
+const port = Number(process.env.LOCAL_API_PORT || 8787);
+server.listen(port, "127.0.0.1", () =>
   console.log(
-    "http://127.0.0.1:8787/api | web http://localhost:5173",
+    "http://127.0.0.1:" + port + "/api | web http://localhost:5173",
     capability(),
   ),
 );
