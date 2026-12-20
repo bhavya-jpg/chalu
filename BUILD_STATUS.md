@@ -38,6 +38,8 @@ The npm optional peer resolver crashed. Project .npmrc selects legacy peer resol
 - [x] Checked the configured secret bytes, common credential patterns and personal email patterns in 204 candidate files, builds and historical file blobs. No matches. Verified the local markdown links, Git ignore rules, archive integrity for packaged handlers and the frontend consent screen. Original Git metadata contains author emails. The source ZIP omits Git metadata.
 - [x] Verified the latest local voice preview on http://127.0.0.1:5180 with API smoke and Sarvam consent visible. Voice is enabled for this loopback session only. Production settings remain untouched. Estimated Sarvam usage for these checks including the recording is about 5.5 credits, subject to rounding. No top-up or plan change.
 
+- [x] Release verification at 16:54 IST. Extracted captures/chalu-source.zip into a new temporary directory without .env or installed dependencies. npm ci, typecheck, all 51 tests, the production build and offline packaging succeeded. STS still authenticated and the quota remained 10 total and 10 unreserved. App, stack and role inspection remained unavailable.
+
 ## Resume here
 
 - [ ] Once the team grants the permissions in docs/AWS_ACCESS.md, check the named profile and resource ownership. Continue the release using docs/DEPLOY.md. No public AWS app or API exists from this run. No credentials are needed in chat.
