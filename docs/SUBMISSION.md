@@ -20,5 +20,6 @@ The [Winter Hacks event page](https://www.wemakedevs.org/aws/winter) lists Sunda
 - [x] Verify the live Amplify URL, real API responses, correction and matching Lambda log IDs on production HTTPS.
 - [ ] Test with a consenting person on a physical phone. Check microphone prompts, noisy speech, speaker volume, denial recovery and reset.
 - [ ] Check current Board instructions and later orders. Listen to the entire final recording on a phone and confirm captions are legible.
-- [ ] With team authorization publish the GitHub repository, upload the selected video to YouTube and verify both URLs while signed out. Keep private captures and credentials out of source control.
+- [x] Published the [GitHub repository](https://github.com/bhavya-jpg/chalu) with team authorization.
+- [ ] Upload the selected video to YouTube and verify both URLs while signed out. Keep private captures and credentials out of source control.
 - [ ] Enter the verified links and writeup, submit once for the team and save the receipt. No submission has been made.

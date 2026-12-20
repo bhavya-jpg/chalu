@@ -4,11 +4,11 @@ Chalu is a Hindi preparation guide for Delhi construction workers and volunteers
 
 **[Open the live Chalu demo](https://main.d1manq7sst6xy7.amplifyapp.com)** · AWS Mumbai · 20 December 2026
 
-Choose **बटन से जवाब दें** to try the full assessment without a code. For speech, choose **बोलकर शुरू करें** and enter the team's private demo code at consent. Use fictional answers. The public site never needs your AWS or Sarvam credentials.
+Choose **बटन से जवाब दें** to try the full assessment without a code. Judges can open the judge link from the submission form, which unlocks voice for that tab with nothing to type. Otherwise choose **बोलकर शुरू करें** and enter the team's private demo code at consent. Use fictional answers. The public site never needs your AWS or Sarvam credentials.
 
 The Amplify site uses a deployed API Gateway HTTP API and three Lambda functions. The six-group conversation with Simran passed over production HTTPS using synthetic Hindi and Hinglish answers. All 37 request IDs from that run matched successful Lambda logs. Physical phone and human speech testing remain outstanding.
 
-The V2 site has a home page, voice assistant, Haq Card and four short information pages, each with its own link. [Submission folder](submission/START-HERE.md) · [Demo script](docs/DEMO.md) · [Measured results](docs/TEST_RESULTS.md) · [Deployment](docs/DEPLOY.md) · [AWS access](docs/AWS_ACCESS.md) · [Submission checklist](docs/SUBMISSION.md) · [AI and asset credits](CREDITS.md)
+The V2 site has a home page, voice assistant, Haq Card and four short information pages, each with its own link. [Submission folder](submission/WRITEUP.md) · [Demo script](docs/DEMO.md) · [Measured results](docs/TEST_RESULTS.md) · [Deployment](docs/DEPLOY.md) · [AWS access](docs/AWS_ACCESS.md) · [Submission checklist](docs/SUBMISSION.md) · [AI and asset credits](CREDITS.md)
 
 ## Start here
 

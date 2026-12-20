@@ -68,4 +68,5 @@ The npm optional peer resolver crashed. Project .npmrc selects legacy peer resol
 - [x] Added the home page, rights, winter, how it works and about pages, conversation turns and route tests. All unit and browser tests passed.
 - [x] Deployed V2 to Amplify (job 4) and repeated the browser tests and a full voice conversation on production. V1 package kept for rollback.
 - [x] Recorded the demo with the presenter's voice and prepared the submission folder.
-- [ ] Publish the repository, upload the video and submit the form. Each needs the team.
+- [x] Published the repository with team approval.
+- [ ] Upload the video and submit the form. Both need the team.

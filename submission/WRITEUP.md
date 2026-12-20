@@ -2,7 +2,8 @@
 
 A Hindi voice assistant that helps Delhi's construction workers prepare for a labour card visit.
 
-- **Live app:** https://main.d1manq7sst6xy7.amplifyapp.com (choose **बटन से जवाब दें** to try it without a code)
+- **Live app:** https://main.d1manq7sst6xy7.amplifyapp.com (choose **बटन से जवाब दें** to use every step with buttons, no code needed)
+- **Voice for judges:** open the judge link given in our submission form. It unlocks the voice assistant for that tab, with no code to type
 - **Demo video:** ADD YOUTUBE LINK
 - **Code:** https://github.com/bhavya-jpg/chalu
 
@@ -35,8 +36,8 @@ The same rules also run in the browser, so a worker whose connection drops after
 
 ## What we checked
 
-- 51 unit tests and 18 browser tests pass, and the browser tests also pass against the live site.
-- All 30 voice and result requests in the demo video match successful Lambda log entries.
+- 51 unit tests and 19 browser tests pass, and the browser tests also pass against the live site.
+- All 30 voice and result requests from the recorded demo session match successful Lambda log entries.
 - Layouts checked from 320 px phones to desktop, with keyboard, 200% zoom, reduced motion and microphone-denied cases.
 
 We have not yet tested with construction workers or on noisy sites. That is the next step.
@@ -45,6 +46,6 @@ We have not yet tested with construction workers or on noisy sites. That is the 
 
 We used ChatGPT for planning and the first script, OpenAI Codex and Claude Code for code, tests, design and documentation, and Claude Code with Remotion to edit the video. Sarvam AI provides speech in the product.
 
-In the video, the presenter's own recorded Hindi answers were played into the live app's microphone by a scripted browser. The app's responses are real. Pauses were trimmed, and one misspoken word was removed from the narration.
+In the video, the presenter's own recorded Hindi answers were played into the live app's microphone by a scripted browser. The app's responses are real. Waits between questions were shortened, parts of the question screens were sped up, and one misspoken word was removed from the narration.
 
 Photo, music, font and icon credits are in `CREDITS.md`.

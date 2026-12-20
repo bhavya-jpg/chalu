@@ -17,7 +17,7 @@ export async function request<T>(
     !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
   )
     throw new ApiError();
-  const response = await fetch(url, {
+  const send = () => fetch(url, {
     method: data ? "POST" : "GET",
     cache: "no-store",
     redirect: "error",
@@ -29,6 +29,13 @@ export async function request<T>(
     body: data ? JSON.stringify(data) : undefined,
     signal: AbortSignal.any([signal, AbortSignal.timeout(ms)]),
   });
+  let response = await send();
+  // Speech is rate limited for everyone together. Wait once if someone else is talking.
+  if (response.status === 429) {
+    await new Promise((done) => setTimeout(done, 1300));
+    signal.throwIfAborted();
+    response = await send();
+  }
   if (!response.ok) throw new ApiError(String(response.status));
   return response.json();
 }

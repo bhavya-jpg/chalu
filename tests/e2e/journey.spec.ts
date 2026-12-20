@@ -339,3 +339,39 @@ test("home sample slip follows the shared rules", async ({ page: p }) => {
   await work.getByRole("button", { name: "पास है" }).click();
   await expect(p.locator(".slip-next")).toContainText("पिछली रसीद देखें");
 });
+
+test("judge link fills the voice code once, hides it and survives reset", async ({ page: p }) => {
+  const key = "judge-link-test-0001";
+  let sent = "",
+    calls = 0;
+  await p.route("**/api/health", (r) =>
+    r.fulfill({
+      json: {
+        mode: "deployed",
+        speechInputAvailable: true,
+        speechOutputAvailable: true,
+        voiceProvider: "sarvam",
+        rulesVersion: "2026-12-19.1",
+      },
+    }),
+  );
+  // The first reply is a shared rate limit. The app should wait and try again.
+  await p.route("**/api/speak", (r) => {
+    sent = r.request().headers()["x-demo-code"] ?? "";
+    return ++calls === 1 ? r.fulfill({ status: 429, json: { error: 429 } }) : r.abort();
+  });
+  await p.goto("/#judge=" + key);
+  await expect(p.getByText("Judge access is on.")).toBeVisible();
+  expect(p.url()).not.toContain("judge");
+  for (let i = 0; i < 2; i++) {
+    await click(p, "बोलकर शुरू करें");
+    await expect(p.getByText("Voice access is on for this tab.")).toBeVisible();
+    await expect(p.locator("input[type=password]")).toHaveCount(0);
+    if (!i) await click(p, "नई जाँच");
+  }
+  await click(p, "मुझे मंज़ूर है");
+  await expect.poll(() => calls).toBe(2);
+  expect(sent).toBe(key);
+  await p.goto("/assistant");
+  await expect(p.getByText("Voice access is on for this tab.")).toBeVisible();
+});

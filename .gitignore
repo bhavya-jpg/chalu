@@ -18,6 +18,7 @@ playwright-report/
 captures/
 .DS_Store
 .venv/
-submission/*.mp4
+!submission/chalu-demo.mp4
 .DS_Store
 submission/START-HERE.md
+submission/JUDGE-LINK.txt

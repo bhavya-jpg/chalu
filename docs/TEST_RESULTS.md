@@ -4,14 +4,15 @@ The test machine ran macOS arm64, Node 24.1.0, npm 11.3.0, Docker and AWS SAM CL
 
 ## V2 redesign · 20 December 2026
 
-The V2 frontend is live on the same Amplify app through manual job 4. The Lambda functions, API and rules did not change. The V1 package is kept locally for rollback.
+The V2 frontend is live on the same Amplify app through manual job 6. The Lambda functions, API and rules did not change. The V1 package is kept locally for rollback.
 
 | Check | Evidence |
 | --- | --- |
 | Unit tests | 51 passed |
-| Browser tests, local and production | 18 passed on each |
+| Browser tests, local and production | 19 passed on each |
 | Direct links | All seven pages return 200 on the live site |
 | Hosted voice | A complete conversation using a consenting team member's recorded Hindi answers. Eight recognition requests returned the expected choice or follow-up |
+| Judge link | Opened on the live site in desktop and phone-size browsers at the same time. Voice worked with no code typed, and the code left the address bar |
 | AWS logs | All 30 voice and result requests in that conversation matched successful Lambda log entries |
 
 The answers were played into the browser microphone by a script. Live speech on a physical phone, noisy sites and testing with construction workers remain outstanding.

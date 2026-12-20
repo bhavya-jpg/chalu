@@ -36,9 +36,26 @@ import {Brand, Navigation} from "./components/Navigation";
 import {orbState,VoiceStage} from "./components/Orb";
 import {InfoPage,Footer} from "./views/Info";
 
+// A judge link carries the access code after "#", which browsers never send to a server.
+// It is kept for this tab only, so the code never has to be typed.
+const accessKey = "chalu-access";
+const access = (() => {
+  const found = /^#judge=([A-Za-z0-9_-]{16,80})$/.exec(location.hash)?.[1];
+  try {
+    if (found) {
+      history.replaceState(null, "", location.pathname);
+      sessionStorage.setItem(accessKey, found);
+    }
+    return found ?? sessionStorage.getItem(accessKey) ?? "";
+  } catch {
+    return found ?? "";
+  }
+})();
+
 export function App() {
   const [askCode, setAskCode] = useState(false);
   const [health, setHealth] = useState<Health>();
+  const [checking, setChecking] = useState(true);
   const [mismatch, setMismatch] = useState(false);
   const [screen, renderScreen] = useState<Screen>(currentRoute);
   const page=pageFor(screen);
@@ -57,7 +74,7 @@ export function App() {
   const [snapshot, setSnapshot] = useState<Snapshot>(),
     [previous, setPrevious] = useState<Undo>(),
     [editing, setEditing] = useState<Undo>();
-  const [code, setCode] = useState(""),
+  const [code, setCode] = useState(access),
     [message, setMessage] = useState("");
   const [level, setLevel] = useState(0),
     [muted, setMuted] = useState(false),
@@ -105,9 +122,18 @@ export function App() {
   }
   useEffect(() => {
     const ac = new AbortController();
-    request<Health>("health", undefined, ac.signal, "", 3500)
-      .then(setHealth)
-      .catch(() => {});
+    // A sleeping server or weak signal can miss the first check, so try three times.
+    void (async () => {
+      for (let i = 0; i < 3 && !ac.signal.aborted; i++) {
+        try {
+          setHealth(await request<Health>("health", undefined, ac.signal, "", 3500));
+          break;
+        } catch {
+          await new Promise((done) => setTimeout(done, 500));
+        }
+      }
+      if (!ac.signal.aborted) setChecking(false);
+    })();
     const voices = () => setBrowser(!!hindi());
     const hide = () => {
       if (document.hidden) cancel();
@@ -149,7 +175,7 @@ export function App() {
     setField("delhi");
     setVoice(false);
     setConsent(false);
-    setCode("");
+    setCode(access);
     setMuted(false);
     setSnapshot(undefined);
     setPrevious(undefined);
@@ -432,7 +458,13 @@ export function App() {
               </button>
             </section>
           )}
-          {screen==="home"&&<Home start={start} voice={input} go={navigate}/>}
+          {access && screen==="home" && (
+            <p className="notice access" lang="en">
+              <b>Judge access is on.</b> Tap बोलकर शुरू करें, allow the microphone and answer in Hindi. Every
+              question also works with buttons.
+            </p>
+          )}
+          {screen==="home"&&<Home start={start} voice={input || checking} go={navigate}/>}
           {(screen==="rights"||screen==="winter"||screen==="how"||screen==="about")&&<InfoPage page={screen} go={navigate}/>}
           {screen==="result"&&!snapshot&&<section className="empty-card">
           <LockKeyhole/><h1>आपकी हक़ पर्ची</h1>
@@ -442,17 +474,23 @@ export function App() {
             <section className="workspace consent">
               <VoiceStage state={message?"error":"ready"}/>
               <div className="work-body"><div className="kicker">आवाज़ सहायक</div>
-              <h1>{input ? "बोलकर जवाब दें" : "माइक अभी उपलब्ध नहीं है"}</h1>
-              {input ? (
+              <h1>{input || checking ? "बोलकर जवाब दें" : "माइक अभी उपलब्ध नहीं है"}</h1>
+              {input || checking ? (
                 <>
                   <p>
                     माइक दबाने पर हर बार अधिकतम 5 सेकंड की रिकॉर्डिंग आवाज़ समझने के लिए{" "}
                     {service} को भेजी जाएगी। अगला जवाब अपने आप रिकॉर्ड नहीं होगा।
                   </p>
                   <p>{warning} पेज फिर खोलने पर जवाब मिट जाएँगे।</p>
-                  {health?.mode !== "local" && codeInput}
+                  {health?.mode !== "local" &&
+                    (access && code === access ? (
+                      <p className="access" lang="en">Voice access is on for this tab.</p>
+                    ) : (
+                      codeInput
+                    ))}
                   <button
                     className="primary"
+                    disabled={!input}
                     onClick={() => {
                       if (health?.mode !== "local" && code.length < 16) {
                         setMessage("टीम का डेमो कोड भरें या बटन से जवाब दें।");
